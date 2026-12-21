@@ -1,0 +1,11 @@
+sku,produto,fornecedor,classe,estoque_atual,estoque_minimo,media_dia,pedir,custo_pedido
+1001,Arroz 5 kg,Distribuidora Grãos Sul,A,22,40,10.29,130,2795.00
+1003,Açúcar 1 kg,Distribuidora Grãos Sul,B,18,40,11.43,160,608.00
+1006,Óleo de soja 900 ml,Distribuidora Grãos Sul,A,40,48,10.82,120,828.00
+2001,Leite integral 1 L,Laticínios Vale Verde,A,64,120,32.43,396,1702.80
+2003,Manteiga 200 g,Laticínios Vale Verde,A,9,16,4.21,60,588.00
+3002,"Água mineral 1,5 L",Bebidas Rio Claro,A,50,72,20.54,240,336.00
+3005,Energético 250 ml,Bebidas Rio Claro,C,4,12,2.25,30,153.00
+4002,Detergente 500 ml,Limpeza Brilho,B,30,48,12.61,168,268.80
+4004,Papel higiênico 12 rolos,Limpeza Brilho,A,11,20,6.68,88,1188.00
+5001,Pão de forma,Padaria Trigo Bom,A,8,20,10.79,60,312.00

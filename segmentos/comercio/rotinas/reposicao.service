@@ -1,0 +1,6 @@
+[Unit]
+Description=Reposição semanal do Comércio (rascunho, não envia)
+
+[Service]
+Type=oneshot
+ExecStart=%h/exb-negocios/segmentos/comercio/rotinas/reposicao.sh

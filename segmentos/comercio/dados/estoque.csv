@@ -1,0 +1,27 @@
+sku,produto,fornecedor,estoque_atual,estoque_minimo,custo_unitario,lote_compra,validade_dias
+1001,Arroz 5 kg,Distribuidora Grãos Sul,22,40,21.50,10,365
+1002,Feijão carioca 1 kg,Distribuidora Grãos Sul,95,60,6.20,20,365
+1003,Açúcar 1 kg,Distribuidora Grãos Sul,18,40,3.80,20,365
+1004,Café 500 g,Distribuidora Grãos Sul,31,30,14.90,12,365
+1005,Farinha de trigo 1 kg,Distribuidora Grãos Sul,26,20,4.10,10,365
+1006,Óleo de soja 900 ml,Distribuidora Grãos Sul,40,48,6.90,20,365
+1007,Macarrão 500 g,Distribuidora Grãos Sul,70,48,3.20,24,365
+2001,Leite integral 1 L,Laticínios Vale Verde,64,120,4.30,12,90
+2002,Iogurte 170 g,Laticínios Vale Verde,52,40,1.90,24,25
+2003,Manteiga 200 g,Laticínios Vale Verde,9,16,9.80,12,60
+2004,Queijo muçarela kg,Laticínios Vale Verde,12,10,32.00,5,30
+2005,Requeijão 200 g,Laticínios Vale Verde,20,18,5.60,12,40
+3001,Refrigerante 2 L,Bebidas Rio Claro,75,60,6.10,6,365
+3002,"Água mineral 1,5 L",Bebidas Rio Claro,50,72,1.40,12,365
+3003,Suco de caixa 1 L,Bebidas Rio Claro,30,24,4.20,12,365
+3004,Cerveja lata 350 ml,Bebidas Rio Claro,210,120,2.60,24,365
+3005,Energético 250 ml,Bebidas Rio Claro,4,12,5.10,6,365
+4001,Sabão em pó 1 kg,Limpeza Brilho,17,16,9.40,10,365
+4002,Detergente 500 ml,Limpeza Brilho,30,48,1.60,24,365
+4003,Água sanitária 1 L,Limpeza Brilho,25,24,2.30,12,365
+4004,Papel higiênico 12 rolos,Limpeza Brilho,11,20,13.50,8,365
+4005,Esponja (3 un.),Limpeza Brilho,40,20,2.10,20,365
+4006,Amaciante 2 L,Limpeza Brilho,12,10,8.90,6,365
+5001,Pão de forma,Padaria Trigo Bom,8,20,5.20,10,6
+5002,Biscoito recheado,Padaria Trigo Bom,60,48,1.80,24,120
+5003,Bolo pronto,Padaria Trigo Bom,7,6,7.50,4,4

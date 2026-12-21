@@ -1,0 +1,4 @@
+saida/*
+!saida/.gitkeep
+rotinas/*.log
+__pycache__/
