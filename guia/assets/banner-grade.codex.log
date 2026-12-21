@@ -381,3 +381,5 @@ quem-dono.jpg
 
 codex
 Li CLAUDE.md, MEMORY.md, as orientações de banner, capa e elenco, e as regras de design do INEMA. Vou usar verde-esmeralda para o tema de negócios e manter “Imobiliária e contabilidade” no sexto cartão.
+hook: PreToolUse
+hook: PreToolUse Completed

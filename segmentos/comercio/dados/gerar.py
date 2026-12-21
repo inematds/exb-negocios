@@ -58,7 +58,7 @@ def gerar(fim: dt.date, dias: int = 91) -> None:
     rnd = random.Random(2027)
     inicio = fim - dt.timedelta(days=dias - 1)
     with open(AQUI / "vendas.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["data", "sku", "quantidade", "valor_total"])
         d = inicio
         while d <= fim:
@@ -70,7 +70,7 @@ def gerar(fim: dt.date, dias: int = 91) -> None:
                     w.writerow([d.isoformat(), sku, q, f"{q * preco:.2f}"])
             d += dt.timedelta(days=1)
     with open(AQUI / "estoque.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["sku", "produto", "fornecedor", "estoque_atual", "estoque_minimo", "custo_unitario", "lote_compra", "validade_dias"])
         for sku, nome, forn, custo, _, _, minimo, lote in PRODUTOS:
             w.writerow([sku, nome, forn, ESTOQUE_HOJE[sku], minimo, f"{custo:.2f}", lote, VALIDADE.get(sku, 365)])

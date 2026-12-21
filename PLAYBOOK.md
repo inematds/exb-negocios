@@ -120,7 +120,7 @@ cp "$REF/segmentos/comercio/dados/gerar.py" "$EST/dados/"
 python3 "$EST/dados/gerar.py"
 ```
 
-O `gerar.py` (no repo, 90 linhas) cria 91 dias de vendas de 26 produtos de 5 fornecedores, com semente fixa: rodar de novo dá o mesmo arquivo. O estoque de hoje foi escolhido para ter casos claros (abaixo do mínimo, no limite, folgado) e o pão de forma com 6 dias de validade.
+O `gerar.py` (no repo, 84 linhas) cria 91 dias de vendas de 26 produtos de 5 fornecedores, com semente fixa: rodar de novo dá o mesmo arquivo. O estoque de hoje foi escolhido para ter casos claros (abaixo do mínimo, no limite, folgado) e o pão de forma com 6 dias de validade.
 
 Para usar o seu PDV, exporte com estas colunas (renomeie no Excel/LibreOffice se precisar):
 
@@ -146,7 +146,7 @@ cp "$REF/segmentos/comercio/reposicao.py" "$EST/"
 python3 "$EST/reposicao.py" --data 2026-12-18
 ```
 
-O `reposicao.py` (no repo, 185 linhas) faz quatro contas:
+O `reposicao.py` (no repo, 177 linhas) faz quatro contas:
 
 1. **Curva ABC:** soma o faturamento por produto; A são os que fazem os primeiros 80% do faturamento, B até 95%, C o resto.
 2. **Venda por dia:** a média dos últimos 28 dias.
@@ -185,7 +185,7 @@ cp "$REF/segmentos/comercio/revisor.py" "$EST/"
 python3 "$EST/revisor.py" "$EST/saida/2026-12-18-reposicao.csv"
 ```
 
-O `revisor.py` (no repo, 95 linhas) não importa o `reposicao.py`: ele lê os mesmos CSV e confere, linha a linha, se o produto existe, se o estoque bate, se o pedido é lote inteiro, se chega ao mínimo, se o perecível passa do que se vende antes de vencer, se o custo bate, e se algum produto abaixo do mínimo ficou de fora.
+O `revisor.py` (no repo, 86 linhas) não importa o `reposicao.py`: ele lê os mesmos CSV e confere, linha a linha, se o produto existe, se o estoque bate, se o pedido é lote inteiro, se chega ao mínimo, se o perecível passa do que se vende antes de vencer, se o custo bate, e se algum produto abaixo do mínimo ficou de fora.
 
 **Conferência:**
 

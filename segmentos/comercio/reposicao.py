@@ -116,7 +116,7 @@ def escrever(linhas, total, pasta, data):
     base = pasta / f"{data}-reposicao"
     pedir = [l for l in linhas if l["pedir"] > 0]
     with open(f"{base}.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["sku", "produto", "fornecedor", "classe", "estoque_atual", "estoque_minimo",
                     "media_dia", "pedir", "custo_pedido"])
         for l in pedir:

@@ -64,11 +64,11 @@ def arquivo(entrada, saida, chave_arq, colunas):
         msg = "\n".join(f"- linha {l}, coluna '{c}': parece {t}" for l, c, t in alertas[:20])
         raise SystemExit(f"PAROU: achei dado pessoal fora das colunas trocadas. Nada foi gravado.\n{msg}")
     with open(saida, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=campos)
+        w = csv.DictWriter(f, fieldnames=campos, lineterminator="\n")
         w.writeheader()
         w.writerows(trocadas)
     with open(chave_arq, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["codigo", "valor"])
         w.writerows(chave.items())
     return len(trocadas), len(chave)
