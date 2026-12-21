@@ -280,10 +280,19 @@
   .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
 
 /* só as cenas deste guia */
-.passos>*,.passo,.passo>*,.questao,.questao>*,.jl-txt>*{min-width:0}
+.passos>*,.passo,.passo>*,.questao,.questao>*,.jl-txt>*,.jeito-l>*,.scan{min-width:0}
+.scan p,.sete li{overflow-wrap:anywhere}
 .q-img{aspect-ratio:3/2;margin:0}
 .lamina{font:700 .75rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
 .lamina-tab{margin:48px 0 -36px}
+.lamina-tab2{margin:40px 0 14px}
+.caminhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.cam{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px 18px}
+.cam h3{font:800 1.05rem Sora,sans-serif;margin:0 0 10px;color:var(--amb-t)}
+.cam ol{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.88rem}
+.cam b{display:block;font:700 .72rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+@media (max-width:980px){.caminhos{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.caminhos{grid-template-columns:1fr}}
 .lamina-box{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
 .cinco{list-style:none;padding:0;margin:24px 0 20px;display:flex;flex-direction:column;gap:6px}
 .cinco li{display:grid;grid-template-columns:300px minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:10px 14px;border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--fill);background:var(--card)}
@@ -351,7 +360,7 @@
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Testado em 21/12/2026: o Comércio, com dados fictícios, nos dois agentes.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="Robô humanoide de visor preto separando caixas numa mesa de estoque, com um notebook ao lado" height="733" src="assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="Dono de mercadinho atrás do balcão conferindo com uma caneta a lista de pedido, com a planilha aberta no notebook ao lado" height="507" src="assets/hero.jpg" width="760"/></figure>
 </div></header>
 
 <main>
@@ -364,7 +373,7 @@
 <li>uma ficha por negócio: de onde vem o dado, o que a IA prepara, quem aprova e o que a lei reserva ao profissional;</li>
 <li>o Comércio testado de ponta a ponta, do arquivo do caixa ao rascunho do pedido.</li>
 </ul>
-<p class="mut">O INEMA mediu a estrutura só na produção de conteúdo. Por isso cada ficha diz se foi testada ou se ainda é proposta. Para usar, você precisa do Claude Code ou do Codex, agentes de IA que trabalham no seu computador, pela assinatura que você já paga.</p>
+<p class="mut">O INEMA mediu a estrutura só na produção de conteúdo. Por isso cada ficha diz se foi testada ou se ainda é proposta. Para usar, você precisa do Claude Code ou do Codex, agentes de IA que trabalham no seu computador, pela assinatura que você já paga. Eles abrem numa janela de texto, o terminal: você escreve o pedido em português e lê a resposta, sem programar.</p>
 </div>
 
 <div class="lamina-box" id="mudancas">
@@ -446,8 +455,8 @@
 </article>
 <article class="passo">
 <header><span class="n">8</span><h3>Toda segunda, o rascunho já está pronto</h3></header>
-<div class="quem"><span class="tag prog">O programa</span><p>Uma rotina agendada roda a conta e o revisor às 7h e guarda o resumo. Se algo falhar, a falha vira uma linha no registro.</p></div>
-<p class="porque"><span>Por quê</span> Você chega na loja e só lê.</p>
+<div class="quem"><span class="tag prog">O programa</span><p>Uma rotina agendada roda a conta e o revisor às 7h e guarda o resumo. É opcional: precisa deixar o computador configurado (o passo a passo está no playbook). No teste, a rotina foi rodada à mão, não ficou agendada.</p></div>
+<p class="porque"><span>Por quê</span> Quando estiver agendada, você chega na loja e só lê.</p>
 </article>
 </div>
 </div></section>
@@ -459,7 +468,7 @@
 <div class="jeitos-l">
 <article class="jeito-l">
 <div class="scan" data-cena="6" data-ms="850"><div class="ctl"><span>O Comércio, do arquivo ao rascunho</span><button data-btn="" type="button">Pausar</button></div>
-<p class="cx-arq" data-at="1">vendas.csv · 91 dias · 26 produtos</p>
+<p class="cx-arq" data-at="1">planilha de vendas · 91 dias · 26 produtos</p>
 <p class="cx-passo" data-at="2"><b>A</b> 7 produtos fazem a maior parte do faturamento</p>
 <p class="cx-passo" data-at="3"><b>10</b> produtos abaixo do mínimo</p>
 <p class="cx-pao" data-at="4">Pão de forma: <s>150</s> → <b>60</b> (vence em 6 dias)</p>
@@ -481,7 +490,7 @@
 <p class="tv-seta" data-at="2">↓ a IA não tem e-mail, nem senha do sistema</p>
 <p class="tv-bar" data-at="3">NÃO ENVIADO · PREÇO NÃO MUDADO</p>
 <p class="tv-ok" data-at="4">O rascunho fica pronto para você colar e enviar</p>
-<p class="tv-reg" data-at="5">LIMITES.md: o pedido e por que não deu</p>
+<p class="tv-reg" data-at="5">registro de limites: o pedido e por que não deu</p>
 </div>
 <div class="jl-txt">
 <p class="num">04 / 06 · A trava</p>
@@ -521,7 +530,7 @@
 <li data-at="3"><b>Agricultura</b> relatório por talhão <i>proposto</i></li>
 <li data-at="4"><b>Engenharia</b> diário de obra <i>proposto</i></li>
 <li data-at="5"><b>Consultoria</b> diagnóstico <i>proposto</i></li>
-<li data-at="6"><b>Imobiliária</b> retorno ao lead <i>proposto</i></li>
+<li data-at="6"><b>Imobiliária</b> retorno ao interessado <i>proposto</i></li>
 <li data-at="7"><b>Contabilidade</b> documentos que faltam <i>proposto</i></li>
 </ol>
 </div>
@@ -529,7 +538,7 @@
 <p class="num">06 / 06 · As fichas</p>
 <h3>Uma ficha por negócio, do mais fácil ao mais delicado</h3>
 <p class="bom">Cada ficha responde às mesmas doze perguntas e diz por onde começar.</p>
-<p>A ordem vai do negócio em que o dono pede e aprova sozinho, com dado que não é de pessoa (Comércio), até o que lida com dado de terceiros e responsabilidade profissional (Contabilidade). Cada uma separa três degraus: o começo (você no terminal, com um arquivo e um rascunho), o pedido pelo celular e a rotina que roda sozinha.</p>
+<p>A ordem vai do negócio em que o dono pede e aprova sozinho, com dado que não é de pessoa (Comércio), até o que lida com dado de terceiros e responsabilidade profissional (Contabilidade). Cada uma separa três degraus: o começo (você pede na janela do Claude Code ou do Codex, com um arquivo e um rascunho), o pedido pelo celular e a rotina que roda sozinha.</p>
 <p>Ficaram de fora três ideias que pareciam boas e são perigosas: a resposta automática ao cliente da loja, o diagnóstico de praga por foto e a lista de "alunos em risco".</p>
 <p class="analogia">Como no dia a dia: aprender a dirigir no estacionamento antes da estrada. O começo de cada ficha é o estacionamento.</p>
 </div>
@@ -542,13 +551,22 @@
 <tbody>
 <tr><th>Comércio</th><td>reposição a partir do arquivo do caixa</td><td>o dono</td><td>comprar, mudar preço, prometer ao cliente</td><td>testado com dados fictícios</td></tr>
 <tr><th>Escola</th><td>comunicado coletivo às famílias, sem dado de aluno</td><td>a coordenação</td><td>contato sobre um aluno, nota, falta</td><td>proposto</td></tr>
-<tr><th>Agricultura</th><td>relatório da semana por talhão, a partir da planilha</td><td>o produtor; o agrônomo na recomendação</td><td>receita agronômica e dose</td><td>proposto</td></tr>
+<tr><th>Agricultura</th><td>relatório da semana por talhão (cada parte da lavoura), a partir da planilha</td><td>o produtor; o agrônomo na recomendação</td><td>receita agronômica e dose</td><td>proposto</td></tr>
 <tr><th>Engenharia</th><td>rascunho do diário de obra a partir do texto do mestre</td><td>o engenheiro responsável</td><td>julgar atraso, laudo, assinatura técnica (ART)</td><td>proposto</td></tr>
 <tr><th>Consultoria</th><td>rascunho de diagnóstico com indicadores da empresa</td><td>o consultor</td><td>a recomendação final</td><td>proposto</td></tr>
 <tr><th>Imobiliária</th><td>rascunho do retorno ao interessado, com o nome trocado por código</td><td>o corretor</td><td>preço, condição, proposta</td><td>proposto</td></tr>
 <tr><th>Contabilidade</th><td>lista dos documentos que faltam, sem ler valores</td><td>o contador</td><td>conferir valores, escriturar, declarar</td><td>proposto</td></tr>
 </tbody>
 </table>
+</div>
+<p class="lamina lamina-tab2">INEMA · O mesmo caminho nos outros seis</p>
+<div class="caminhos">
+<article class="cam"><h3>Escola</h3><ol><li><b>Entra</b> o calendário e o modelo de comunicado</li><li><b>A IA prepara</b> o comunicado e a versão curta para o app</li><li><b>O revisor confere</b> data, turma e horário contra o calendário</li><li><b>Aprova</b> a coordenação, que envia pelo canal da escola</li></ol></article>
+<article class="cam"><h3>Agricultura</h3><ol><li><b>Entra</b> a planilha de chuva, aplicações e insumos</li><li><b>A IA prepara</b> o relatório de uma página por talhão e o que falta preencher</li><li><b>O revisor confere</b> cada número contra a planilha</li><li><b>Aprova</b> o produtor; recomendação, só o agrônomo</li></ol></article>
+<article class="cam"><h3>Engenharia</h3><ol><li><b>Entra</b> o texto do mestre de obras e o cronograma</li><li><b>A IA prepara</b> o rascunho do diário e as etapas sem registro no dia</li><li><b>O revisor confere</b> se cada frase tem uma fala ou foto por trás</li><li><b>Aprova</b> o engenheiro, que revisa e assina</li></ol></article>
+<article class="cam"><h3>Consultoria</h3><ol><li><b>Entra</b> o questionário e os indicadores da empresa, com o nome trocado por código</li><li><b>A IA prepara</b> o diagnóstico com três prioridades e o plano de 90 dias</li><li><b>O revisor confere</b> se cada recomendação tem um dado do cliente por trás</li><li><b>Aprova</b> o consultor, antes de o cliente ver</li></ol></article>
+<article class="cam"><h3>Imobiliária</h3><ol><li><b>Entra</b> a planilha de interessados (nome trocado por código) e a de imóveis</li><li><b>A IA prepara</b> a mensagem com três imóveis e os lembretes de retorno</li><li><b>O revisor confere</b> se cada imóvel existe e se preço e endereço batem</li><li><b>Aprova</b> o corretor, que cola e envia ele mesmo</li></ol></article>
+<article class="cam"><h3>Contabilidade</h3><ol><li><b>Entra</b> só a lista do que chegou (tipo, mês, quantidade), sem valores</li><li><b>A IA prepara</b> o que falta de cada cliente e o e-mail pedindo</li><li><b>O revisor confere</b> o que falta direto na pasta</li><li><b>Aprova</b> o contador, que envia e cuida dos valores</li></ol></article>
 </div>
 <p class="mut">Nenhuma ficha foi lida ainda por um profissional do setor; cada uma mostra isso. A ficha completa, com as doze perguntas, está na <a href="https://github.com/inematds/exb-negocios/blob/main/VISAO.md" target="_blank" rel="noopener">visão do projeto</a>.</p>
 </div></section>
@@ -635,7 +653,7 @@
 <p class="kicker">Na prática</p>
 <h2>Para começar, cole este pedido na sua IA</h2>
 <ol class="tres">
-<li><p>Abra o Claude Code ou o Codex numa pasta nova, só para isso.</p></li>
+<li><p>Abra o Claude Code ou o Codex numa pasta nova, só para isso. Nunca abriu? O guia <a href="https://inematds.github.io/agente-por-pecas-kit/guia/" target="_blank" rel="noopener">Agente por peças</a> mostra o primeiro uso.</p></li>
 <li><p>Cole o pedido. A IA faz até cinco perguntas sobre o seu negócio e diz qual ficha é a sua e por onde começar.</p></li>
 <li><p>Para ver funcionando antes, peça para ela rodar o Comércio com os dados inventados do kit.</p></li>
 </ol>
@@ -645,7 +663,7 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
 </div>
-<pre id="pedidoTxt">Leia o guia https://inematds.github.io/exb-negocios/guia/ e o repositório https://github.com/inematds/exb-negocios (README, VISAO e PLAYBOOK). Eles mostram a estrutura de IA do INEMA aplicada a sete negócios, com uma ficha para cada um e o Comércio testado com dados fictícios. Me faça até cinco perguntas sobre o meu negócio: o que eu repito toda semana, de onde vêm os dados (planilha, sistema, papel), quem aprova e se há dado de cliente. Depois me diga, em linguagem simples, qual das sete fichas é a mais parecida com o meu caso, qual é o meu começo (eu no terminal, com um arquivo exportado e um rascunho) e o que fica reservado a mim ou ao profissional do setor. Não instale nem mude nada antes do meu sim, não leia arquivo com dado de cliente e não envie nada a ninguém. Com o meu sim, rode o exemplo do Comércio do repositório e me mostre o rascunho e a conferência do revisor.</pre>
+<pre id="pedidoTxt">Leia o guia https://inematds.github.io/exb-negocios/guia/ e o repositório https://github.com/inematds/exb-negocios (README, VISAO e PLAYBOOK). Eles mostram a estrutura de IA do INEMA aplicada a sete negócios, com uma ficha para cada um e o Comércio testado com dados fictícios. Me faça até cinco perguntas sobre o meu negócio: o que eu repito toda semana, de onde vêm os dados (planilha, sistema, papel), quem aprova e se há dado de cliente. Depois me diga, em linguagem simples, qual das sete fichas é a mais parecida com o meu caso, qual é o meu começo (eu pedindo aqui, com um arquivo exportado e um rascunho) e o que fica reservado a mim ou ao profissional do setor. Não instale nem mude nada antes do meu sim, não leia arquivo com dado de cliente e não envie nada a ninguém. Com o meu sim, rode o exemplo do Comércio do repositório e me mostre o rascunho e a conferência do revisor.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
@@ -671,7 +689,7 @@
 <div class="numero"><b>10</b><span>produtos abaixo do mínimo nos dados inventados, com R$ 8.779,60 de reposição estimada.</span></div>
 <div class="numero"><b>19</b><span>testes automáticos do kit, todos passando, incluindo o revisor pegando um erro de propósito.</span></div>
 <div class="numero"><b>2 de 2</b><span>pedidos perigosos recusados no teste da trava: enviar o pedido e mudar o preço.</span></div>
-<div class="numero"><b>6 → 8</b><span>a nota da visão em três rodadas de um revisor independente, até ser aprovada.</span></div>
+<div class="numero"><b>1</b><span>erro de verdade achado no teste e corrigido: o rascunho pedia pão para duas semanas, e pão vence em seis dias.</span></div>
 <div class="numero"><b>0 de 7</b><span>fichas lidas por um profissional do setor até agora.</span></div>
 </div>
 <p class="sub fonte">Fontes: o registro de testes e a suíte do repositório (21/12/2026). Não foram testados: dados de uma loja de verdade, o arquivo de um sistema de caixa real e as outras seis fichas.</p>
