@@ -7,7 +7,7 @@
 >
 > E mais uma marca: **validado por profissional do setor: sim/não**.
 >
-> v0.3 incorpora a revisão independente do Fable (20/12/2026): rodada 1 nota 6/10, conferência da v0.2 nota 7/10, conferência da v0.3 aprovada 8/10 (dois ajustes aplicados na v0.4).
+> v0.4 incorpora a revisão independente do Fable (20/12/2026): rodada 1 nota 6/10, conferência da v0.2 nota 7/10, conferência da v0.3 aprovada 8/10 (dois ajustes aplicados na v0.4).
 
 ## 1. A tese
 
