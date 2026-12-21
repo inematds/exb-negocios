@@ -74,7 +74,7 @@ Pela régua do exb-pub: **AL3** = terminal + arquivo exportado + rascunho; **AL4
 
 Ordem: do mais fácil de começar ao mais delicado. Em todas as fichas, no AL3, o **canal interno é o terminal** (o dono roda a skill) e **não existe canal do cliente final** (a IA nunca fala com cliente).
 
-### 5.1 Comércio — estoque e vendas · PROPOSTO (será o kit TESTADO com dados fictícios) · validado por profissional: não
+### 5.1 Comércio — estoque e vendas · TESTADO (dados fictícios, 21/12/2026: Claude Code 2.1.353 e Codex 0.179.0) · validado por profissional: não
 
 | Campo | No Comércio |
 |---|---|
