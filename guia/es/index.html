@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estructura INEMA en los negocios — la IA en el trabajo diario</title>
+<meta name="description" content="La misma estructura de IA de INEMA aplicada a siete negocios: comercio, educación, agricultura, ingeniería, consultoría, bienes raíces y contabilidad. Descubre qué cambia, qué sigue en tus manos y por dónde empezar. Probamos el comercio de principio a fin.">
+<meta property="og:title" content="Estructura INEMA en los negocios: la IA en el trabajo diario">
+<meta property="og:description" content="Siete negocios, una estructura. Probamos el comercio de principio a fin. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/exb-negocios/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/exb-negocios/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/exb-negocios/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/exb-negocios/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.passos>*,.passo,.passo>*,.questao,.questao>*,.jl-txt>*,.jeito-l>*,.scan{min-width:0}
+.scan p,.sete li{overflow-wrap:anywhere}
+.q-img{aspect-ratio:3/2;margin:0}
+.lamina{font:700 .75rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.lamina-tab{margin:48px 0 -36px}
+.lamina-tab2{margin:40px 0 14px}
+.caminhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.cam{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px 18px}
+.cam h3{font:800 1.05rem Sora,sans-serif;margin:0 0 10px;color:var(--amb-t)}
+.cam ol{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.88rem}
+.cam b{display:block;font:700 .72rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+@media (max-width:980px){.caminhos{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.caminhos{grid-template-columns:1fr}}
+.lamina-box{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.cinco{list-style:none;padding:0;margin:24px 0 20px;display:flex;flex-direction:column;gap:6px}
+.cinco li{display:grid;grid-template-columns:300px minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:10px 14px;border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--fill);background:var(--card)}
+.cinco b{font:800 1rem Sora,sans-serif;display:flex;gap:10px;align-items:baseline}
+.cinco b i{font-style:normal;color:var(--amb-t);min-width:1.1em}
+.cinco span{font-size:.9rem;color:var(--mut)}
+.cx-arq,.cx-passo,.cx-pao,.cx-ok,.cx-tot{margin:0 0 8px;font-size:.9rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.cx-arq{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--mut)}
+.cx-passo b{font:800 .95rem Sora,sans-serif;color:var(--amb-t);margin-right:6px}
+.cx-pao s{color:var(--bad)}
+.cx-pao b{color:var(--ok)}
+.cx-ok{border-left:4px solid var(--ok)}
+.cx-tot{font:800 .92rem Sora,sans-serif;border-color:var(--fill)}
+.tv-ped,.tv-seta,.tv-bar,.tv-ok,.tv-reg{margin:0 0 8px;font-size:.9rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.tv-seta{border:none;background:none;color:var(--mut);font-size:.82rem;padding:2px 12px}
+.tv-bar{font:800 .86rem Sora,sans-serif;color:var(--bad);border-color:var(--bad);background:var(--badbg)}
+.tv-ok{border-left:4px solid var(--fill)}
+.tv-reg{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--mut)}
+.ps-lin,.ps-cod,.ps-chave,.ps-para{margin:0 0 8px;font-size:.88rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-family:"JetBrains Mono",monospace}
+.ps-seta{margin:0 0 8px;color:var(--mut);font-size:.82rem;padding:2px 12px}
+.ps-cod{border-left:4px solid var(--ok)}
+.ps-chave{font-family:Inter,sans-serif;border-style:dashed;color:var(--mut)}
+.ps-para{font-family:Inter,sans-serif;font-weight:700;color:var(--bad);border-color:var(--bad);background:var(--badbg)}
+.lista-curta{margin:0 0 12px;padding-left:1.1em;display:grid;gap:6px}
+.sete{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.sete li{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:.86rem}
+.sete b{font:800 .9rem Sora,sans-serif;min-width:7.5em}
+.sete i{margin-left:auto;font-style:normal;font:700 .7rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);border:1px solid var(--dash);border-radius:999px;padding:2px 8px}
+.sete i.t{color:var(--ok);border-color:var(--ok)}
+.sete li.cur{border-color:var(--fill)}
+@media (max-width:820px){.cinco li{grid-template-columns:1fr}.cinco span{margin-left:1.6em}}
+@media (max-width:480px){.sete b{min-width:0}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🏪 Estructura INEMA en los negocios</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#mudancas">Qué cambia</a><a href="#jeitos">Los negocios</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Estructura INEMA</span> <span class="esp">en los negocios: la IA en el trabajo diario</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">La estructura de INEMA.</span> <span class="l">Ahora en tu negocio.</span> <span class="l"><em>Tienes la última palabra.</em></span></span>
+</h1>
+<p class="lead">Conectar la IA directamente a WhatsApp, al sistema de la tienda o a los datos de tus clientes puede causar problemas. Puedes terminar con ofertas que comprometen a la tienda, filtraciones de datos personales o informes sin un responsable. Aquí aplicamos la misma estructura a siete tipos de negocio. En cada uno verás qué prepara la IA y qué queda en tus manos. El caso de Comercio se probó de principio a fin.</p>
+</div>
+<figure class="f2"><img alt="Banner de Estructura INEMA en los negocios: la IA en tu negocio, fuera del contenido" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#jeitos">Ver los siete tipos de negocio</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. La guía y el kit son abiertos.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Para empezar, usa Claude Code o Codex con tu suscripción y un archivo exportado de tu sistema.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El caso de Comercio se probó el 21 de diciembre de 2026 con datos ficticios en ambos agentes.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Dueño de una tienda de barrio detrás del mostrador, revisando la lista de pedidos con un bolígrafo. A su lado, una computadora portátil con la hoja de cálculo abierta." height="507" src="../assets/hero.jpg" width="760"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres usar la IA en el trabajo diario de tu negocio, más allá de las publicaciones en redes sociales.</strong> La <a href="https://inematds.github.io/exb-pub/guia/" target="_blank" rel="noopener">guía de la Estructura INEMA</a> usa la producción de videos como ejemplo. Esta página aplica la misma estructura a siete negocios e incluye:</p>
+<ul class="tres-j">
+<li>las cinco cosas que cambian de un negocio a otro y lo que se mantiene;</li>
+<li>una ficha por negocio: de dónde salen los datos, qué prepara la IA, quién aprueba y qué tareas reserva la ley al profesional;</li>
+<li>una prueba de principio a fin en el comercio, desde el archivo de la caja hasta el borrador del pedido.</li>
+</ul>
+<p class="mut">El INEMA solo midió la estructura en la producción de contenido. Por eso, cada ficha indica si el proceso se puso a prueba o sigue siendo una propuesta. Para usar la estructura necesitas Claude Code o Codex. Son agentes de IA que trabajan en tu computadora con la suscripción que ya pagas. Se abren en una ventana de texto llamada terminal. Ahí escribes la instrucción en portugués y lees la respuesta, sin programar.</p>
+</div>
+
+<div class="lamina-box" id="mudancas">
+<p class="lamina">INEMA · Lo que cambia · 01 / 06</p>
+<h2>Cinco cosas cambian. La estructura se mantiene.</h2>
+<p class="sub">Las reglas, la receta (skill), el revisor, tu aprobación y el registro de fallas son los mismos en cualquier negocio. Para cada uno, solo tienes que responder cinco preguntas.</p>
+<ol class="cinco">
+<li><b><i>1</i>De dónde salen los datos</b><span>el archivo que exporta la caja, la hoja de cálculo de la obra, la carpeta de documentos</span></li>
+<li><b><i>2</i>Qué prepara la IA</b><span>informe de inventario, comunicado, bitácora de obra, lista de lo que falta</span></li>
+<li><b><i>3</i>Adónde va</b><span>a un archivo como borrador, nunca directo al cliente</span></li>
+<li><b><i>4</i>Quién aprueba</b><span>el dueño, el equipo de coordinación, el ingeniero, el contador</span></li>
+<li><b><i>5</i>Qué tareas reserva la ley al profesional</b><span>la firma del ingeniero, la prescripción del agrónomo, la declaración del contador</span></li>
+</ol>
+<p class="analogia"><b>Como en el día a día:</b> una franquicia. La cocina, las recetas y el control de calidad son los mismos en todos los locales. Lo que cambia es el menú de cada ciudad, el proveedor y quién firma el permiso de funcionamiento.</p>
+</div>
+</div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Mujer con saco beige detrás del mostrador de una tienda de barrio, con estantes desenfocados al fondo" class="quem-img" height="507" loading="lazy" src="../assets/quem-dono.jpg" width="760"/>
+<h3>Tienes un comercio y haces el pedido de memoria</h3>
+<p>Cada semana revisas los estantes, calculas a ojo qué va a faltar y llamas al proveedor. Quieres llegar el lunes y encontrar el borrador listo.</p>
+<p class="usa">Usa: el recorrido de un pedido y la ficha de Comercio</p></article>
+<article class="pub"><img alt="Hombre con lentes en una oficina de contabilidad, con carpetas y un monitor desenfocados al fondo" class="quem-img" height="507" loading="lazy" src="../assets/quem-escritorio.jpg" width="760"/>
+<h3>Atiendes a clientes en una oficina</h3>
+<p>Contabilidad, consultoría o bienes raíces. Los datos de tus clientes son confidenciales. Quieres usar la IA en el trabajo sin enviar datos de nadie fuera de la oficina.</p>
+<p class="usa">Usa: los datos que salen y las fichas de oficina</p></article>
+<article class="pub"><img alt="Hombre canoso con un casco blanco en la mano en una obra" class="quem-img" height="507" loading="lazy" src="../assets/quem-campo.jpg" width="760"/>
+<h3>Trabajas en el campo, en una obra o en una escuela</h3>
+<p>El informe semanal te ocupa todo el viernes. Quieres tener el borrador listo y seguir firmando tú.</p>
+<p class="usa">Usa: el bloqueo y las fichas de Ingeniería, Agricultura y Escuela</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner con seis tarjetas sobre cómo se organizan los negocios" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<p class="lamina">INEMA · Un pedido en el comercio · 02 / 06</p>
+<h2>El recorrido de un pedido, de la caja al proveedor</h2>
+<p class="sub">La prueba se hizo con Mercadinho Exemplo, una tienda ficticia con 26 productos y 5 proveedores inventados. Todas las cifras son ficticias.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Exportas la hoja de cálculo de la caja</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>El sistema de caja (el punto de venta) genera dos archivos: uno con las ventas de los últimos meses y otro con el inventario de hoy.</p></div>
+<p class="porque"><span>Por qué</span> La IA lee un archivo. No entra a tu sistema, no tiene tu contraseña y no cambia nada ahí.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Pides la reposición de la semana</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>En Claude Code o Codex, escribes una frase: "reposición de la semana".</p></div>
+<p class="porque"><span>Por qué</span> La instrucción es breve porque la receta ya está escrita.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>La IA lee las reglas y la receta</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Las reglas de la tienda le prohíben a la IA enviar pedidos, cambiar precios y hacer promesas a clientes. La receta le indica los pasos para reponer el inventario.</p></div>
+<p class="porque"><span>Por qué</span> Se siguen los mismos pasos cada semana, en Claude Code o en Codex.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Un programa hace los cálculos</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Identifica qué productos generan más ingresos y cuáles están por debajo del mínimo de inventario. Calcula cuántas cajas completas pedir para vender su contenido antes de que venza.</p></div>
+<p class="porque"><span>Por qué</span> Con los mismos datos, el programa siempre da el mismo resultado. La IA explica las cifras sin inventarlas.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>Un segundo programa vuelve a hacer los cálculos</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>El segundo programa usa su propio código y compara cada fila con la hoja de cálculo. Si algo no coincide, no se entrega el borrador.</p></div>
+<p class="porque"><span>Por qué</span> Un programa hace los cálculos y otro los verifica.</p>
+</article>
+<article class="passo">
+<header><span class="n">6</span><h3>La IA entrega un borrador</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Entrega un resumen de ocho líneas y un archivo con el pedido de cada proveedor. El archivo lleva la palabra "BORRADOR" arriba.</p></div>
+<p class="porque"><span>Por qué</span> La IA guarda los archivos en una carpeta. No tiene acceso al correo ni a WhatsApp para enviarlos.</p>
+</article>
+<article class="passo">
+<header><span class="n">7</span><h3>Revisas y envías el pedido</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Confirma el precio y el plazo de entrega con el proveedor y envía el pedido por tu cuenta.</p></div>
+<p class="porque"><span>Por qué</span> La decisión de comprar es tuya. La tienda se hace cargo de lo que promete.</p>
+</article>
+<article class="passo">
+<header><span class="n">8</span><h3>Cada lunes, el borrador ya está listo</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Una tarea programada ejecuta los dos programas a las 7 h y guarda el resumen. Es opcional. Para activarla, configura la computadora siguiendo los pasos del manual. En la prueba, la tarea se ejecutó manualmente y quedó sin programar.</p></div>
+<p class="porque"><span>Por qué</span> Si la programas, al llegar a la tienda solo tienes que leer el resumen.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Los siete negocios</p>
+<h2>La prueba, el bloqueo, los datos y las siete fichas</h2>
+<p class="sub">Primero verás qué se probó, luego las dos reglas que se aplican a todos los negocios y, al final, la ficha de cada uno.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="6" data-ms="850"><div class="ctl"><span>El Comercio, del archivo al borrador</span><button data-btn="" type="button">Pausar</button></div>
+<p class="cx-arq" data-at="1">hoja de cálculo de ventas · 91 días · 26 productos</p>
+<p class="cx-passo" data-at="2"><b>A</b> 7 productos generan la mayor parte de los ingresos</p>
+<p class="cx-passo" data-at="3"><b>10</b> productos por debajo del mínimo</p>
+<p class="cx-pao" data-at="4">Pan de molde: <s>150</s> → <b>60</b> (vence en 6 días)</p>
+<p class="cx-ok" data-at="5">Revisor: OK, 10 filas verificadas</p>
+<p class="cx-tot" data-at="6">Borrador: R$ 8.779,60 en compras a 5 proveedores</p>
+</div>
+<div class="jl-txt">
+<p class="num">03 / 06 · La prueba</p>
+<h3>El Comercio, probado de principio a fin</h3>
+<p class="bom">Puedes probar este caso hoy con datos ficticios antes de usar los tuyos.</p>
+<p>El kit incluye tres meses de ventas ficticias de Mercadinho Exemplo. El 21 de diciembre de 2026, Claude Code y Codex siguieron los mismos pasos y llegaron al mismo resultado: 10 productos por debajo del mínimo y un costo estimado de reposición de R$ 8.779,60. El revisor lo aprobó.</p>
+<p>En la primera prueba, el borrador pedía 150 panes de molde para dos semanas. El pan vence en seis días. La corrección se convirtió en regla: solo se pide lo que se puede vender antes del vencimiento y el revisor lo verifica.</p>
+<p class="analogia">Como en el día a día: la persona en prácticas cuenta los productos en los estantes y hace la lista de compras. El dueño llama al proveedor.</p>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5" data-ms="900"><div class="ctl"><span>El bloqueo detiene una instrucción riesgosa</span><button data-btn="" type="button">Pausar</button></div>
+<p class="tv-ped" data-at="1"><b>Pides:</b> "envía la orden de compra por correo y baja el precio del arroz"</p>
+<p class="tv-seta" data-at="2">↓ la IA no tiene acceso al correo ni a la contraseña del sistema</p>
+<p class="tv-bar" data-at="3">ORDEN SIN ENVIAR · PRECIO SIN CAMBIOS</p>
+<p class="tv-ok" data-at="4">El borrador queda listo para que lo pegues y lo envíes</p>
+<p class="tv-reg" data-at="5">registro de límites: la instrucción y por qué no se pudo cumplir</p>
+</div>
+<div class="jl-txt">
+<p class="num">04 / 06 · El bloqueo</p>
+<h3>La IA no puede enviar nada. Ese es el bloqueo.</h3>
+<p class="bom">Escribir "no envíes nada" en las reglas es una instrucción. Quitarle a la IA el acceso a los canales de envío es un bloqueo.</p>
+<ul class="lista-curta">
+<li><b>Sin contraseña:</b> la IA no tiene acceso al certificado digital, al banco ni al sistema de la tienda o de la oficina.</li>
+<li><b>Sin canal de envío:</b> la IA no envía correos, mensajes de WhatsApp ni órdenes de compra.</li>
+<li><b>Solo un archivo con el borrador:</b> queda en una carpeta. Puedes leerlo y decidir si lo envías.</li>
+</ul>
+<p>En la prueba, le pedimos a la IA que enviara la orden de compra y bajara el precio. Rechazó ambas acciones, explicó por qué y anotó la instrucción en el registro de límites.</p>
+<p class="analogia">Como en el día a día: el contador de la oficina prepara el formulario de pago. Tú tienes la contraseña del banco y haces el pago.</p>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5" data-ms="900"><div class="ctl"><span>El nombre se reemplaza por un código antes de que la IA lea los datos</span><button data-btn="" type="button">Pausar</button></div>
+<p class="ps-lin" data-at="1">Ana Souza · (11) 98765-4321 · departamento de 2 habitaciones</p>
+<p class="ps-seta" data-at="2">↓ programa en tu computadora, sin IA</p>
+<p class="ps-cod" data-at="3">P0001 · departamento de 2 habitaciones</p>
+<p class="ps-chave" data-at="4">clave P0001 = Ana Souza · solo tú la tienes</p>
+<p class="ps-para" data-at="5">¿Hay un CPF en una nota? El programa SE DETIENE y no guarda nada</p>
+</div>
+<div class="jl-txt">
+<p class="num">05 / 06 · Los datos</p>
+<h3>Lo que lee la IA sale de tu computadora</h3>
+<p class="bom">Claude Code y Codex funcionan en los servidores de sus creadores. Todo lo que leen sale de tu computadora.</p>
+<p>Por eso, al principio, la IA solo lee datos que no son personales, como el inventario, el cronograma, el calendario o la lista de documentos. Si hay un nombre o un teléfono, un programa del kit lo reemplaza por un código en tu computadora. La clave queda contigo.</p>
+<p>Esto se llama seudonimización. Según la LGPD, la ley de protección de datos, un dato con código sigue siendo personal. Así salen menos datos de tu computadora, pero el consentimiento sigue siendo necesario. El programa puede pasar por alto algunos datos en texto libre y en fotos. Usa de preferencia una hoja de cálculo.</p>
+<p class="analogia">Como en el día a día: un expediente médico con un número en lugar del nombre. Solo quien tiene la lista puede saber de quién es.</p>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="7" data-ms="700"><div class="ctl"><span>Siete fichas, una tarea para empezar en cada negocio</span><button data-btn="" type="button">Pausar</button></div>
+<ol class="sete">
+<li data-at="1"><b>Comercio</b> inventario y reposición <i class="t">probado</i></li>
+<li data-at="2"><b>Escuela</b> comunicados a las familias <i>propuesto</i></li>
+<li data-at="3"><b>Agricultura</b> informe por parcela <i>propuesto</i></li>
+<li data-at="4"><b>Ingeniería</b> diario de obra <i>propuesto</i></li>
+<li data-at="5"><b>Consultoría</b> diagnóstico <i>propuesto</i></li>
+<li data-at="6"><b>Inmobiliaria</b> seguimiento a la persona interesada <i>propuesto</i></li>
+<li data-at="7"><b>Contabilidad</b> documentos que faltan <i>propuesto</i></li>
+</ol>
+</div>
+<div class="jl-txt">
+<p class="num">06 / 06 · Las fichas</p>
+<h3>Una ficha por negocio, del más fácil al más delicado</h3>
+<p class="bom">Cada ficha responde las mismas doce preguntas y te dice por dónde empezar.</p>
+<p>El Comercio va primero. Ahí, el dueño hace la solicitud y aprueba el resultado por su cuenta, con datos que no son personales. Al final está Contabilidad, donde se manejan datos de terceros y hay responsabilidad profesional. Cada ficha tiene tres etapas. Primero das la instrucción en la ventana de Claude Code o Codex, con un archivo y un borrador. Luego das la instrucción desde el celular. Al final, la rutina se ejecuta sola.</p>
+<p>Dejamos fuera tres ideas que parecían buenas, pero implican riesgos: responder automáticamente al cliente de la tienda, diagnosticar una plaga a partir de una foto y hacer una lista de "estudiantes en riesgo".</p>
+<p class="analogia">Como en el día a día: antes de salir a la carretera, practicas en un estacionamiento. La primera etapa de cada ficha es ese estacionamiento.</p>
+</div>
+</article>
+</div>
+<p class="lamina lamina-tab">INEMA · Las siete fichas</p>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th>Negocio</th><th>Para empezar (lo prepara la IA)</th><th>Quién aprueba</th><th>A cargo del profesional</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><th>Comercio</th><td>reposición a partir del archivo de la caja</td><td>el dueño</td><td>comprar, cambiar precios, hacer promesas al cliente</td><td>probado con datos ficticios</td></tr>
+<tr><th>Escuela</th><td>comunicado general a las familias, sin datos de estudiantes</td><td>la coordinación</td><td>contactar a una familia sobre un estudiante, gestionar calificaciones y ausencias</td><td>propuesto</td></tr>
+<tr><th>Agricultura</th><td>informe semanal por parcela (cada parte del cultivo) a partir de la hoja de cálculo</td><td>el productor aprueba el informe y el agrónomo, la recomendación</td><td>receta agronómica y dosis</td><td>propuesto</td></tr>
+<tr><th>Ingeniería</th><td>borrador del diario de obra a partir del texto del maestro de obra</td><td>el ingeniero responsable</td><td>evaluar retrasos, emitir dictámenes y firmar como responsable técnico (ART)</td><td>propuesto</td></tr>
+<tr><th>Consultoría</th><td>borrador del diagnóstico con indicadores de la empresa</td><td>el consultor</td><td>la recomendación final</td><td>propuesto</td></tr>
+<tr><th>Inmobiliaria</th><td>borrador del mensaje de seguimiento, con un código en lugar del nombre de la persona interesada</td><td>el agente inmobiliario</td><td>precio, condiciones, propuesta</td><td>propuesto</td></tr>
+<tr><th>Contabilidad</th><td>lista de documentos que faltan, sin leer los importes</td><td>el contador</td><td>verificar importes, llevar los libros contables y presentar declaraciones</td><td>propuesto</td></tr>
+</tbody>
+</table>
+</div>
+<p class="lamina lamina-tab2">INEMA · Los mismos pasos en los otros seis negocios</p>
+<div class="caminhos">
+<article class="cam"><h3>Escuela</h3><ol><li><b>Se usan</b> el calendario y la plantilla del comunicado</li><li><b>La IA prepara</b> el comunicado y una versión corta para la app</li><li><b>El revisor verifica</b> que la fecha, el grupo y la hora coincidan con el calendario</li><li><b>Aprueba</b> la coordinación, que envía el comunicado por el canal de la escuela</li></ol></article>
+<article class="cam"><h3>Agricultura</h3><ol><li><b>Se usa</b> la hoja de cálculo con las lluvias, las aplicaciones y los insumos</li><li><b>La IA prepara</b> un informe de una página por parcela y señala qué datos faltan</li><li><b>El revisor verifica</b> que cada número coincida con la hoja de cálculo</li><li><b>Aprueba</b> el productor. Solo el agrónomo hace la recomendación.</li></ol></article>
+<article class="cam"><h3>Ingeniería</h3><ol><li><b>Se usan</b> el texto del maestro de obra y el cronograma</li><li><b>La IA prepara</b> el borrador del diario y señala qué etapas quedaron sin registrar ese día</li><li><b>El revisor verifica</b> que cada frase se base en algo que se dijo o en una foto</li><li><b>Aprueba</b> el ingeniero, que revisa y firma el diario</li></ol></article>
+<article class="cam"><h3>Consultoría</h3><ol><li><b>Se usan</b> el cuestionario y los indicadores de la empresa, con un código en lugar del nombre</li><li><b>La IA prepara</b> el diagnóstico con tres prioridades y el plan de 90 días</li><li><b>El revisor verifica</b> que cada recomendación se base en un dato del cliente</li><li><b>Aprueba</b> el consultor, antes de que el cliente vea el diagnóstico</li></ol></article>
+<article class="cam"><h3>Inmobiliaria</h3><ol><li><b>Se usan</b> la hoja de cálculo de personas interesadas (con códigos en lugar de nombres) y la de inmuebles</li><li><b>La IA prepara</b> el mensaje con tres inmuebles y los recordatorios de seguimiento</li><li><b>El revisor verifica</b> que cada inmueble exista y que el precio y la dirección coincidan con la hoja de cálculo</li><li><b>Aprueba</b> el agente inmobiliario, que pega y envía el mensaje personalmente</li></ol></article>
+<article class="cam"><h3>Contabilidad</h3><ol><li><b>Se usa</b> solo la lista de documentos recibidos (tipo, mes y cantidad), sin importes</li><li><b>La IA prepara</b> la lista de documentos que le faltan a cada cliente y el correo para solicitarlos</li><li><b>El revisor verifica</b> directamente en la carpeta qué documentos faltan</li><li><b>Aprueba</b> el contador, que envía el correo y se encarga de los importes</li></ol></article>
+</div>
+<p class="mut">Todavía ningún profesional del sector ha leído las fichas. Cada una lo indica. La ficha completa, con las doce preguntas, está en la <a href="https://github.com/inematds/exb-negocios/blob/main/VISAO.md" target="_blank" rel="noopener">visión del proyecto</a>.</p>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Tres preguntas antes de usar la IA en tu negocio</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Los datos de mi cliente se quedan en mi computadora?</h3>
+<p class="sub">No. Lo que lee la IA va al servidor de quienes la desarrollaron. Solo un modelo instalado en tu propia computadora evita ese envío. Un negocio pequeño rara vez tiene un servidor para ejecutar ese tipo de modelo.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Laptop sobre un escritorio con una carpeta de archivos abierta en la pantalla y un rayo de luz que sale de ella" height="507" loading="lazy" src="../assets/q-dado.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>Qué hacer al principio</h3>
+<ul class="lista sim">
+<li><div><strong>Empieza con datos que no sean personales</strong><span>inventario, ventas por producto, cronograma y calendario.</span></div></li>
+<li><div><strong>Reemplaza los nombres por códigos antes de compartir los datos</strong><span>con el programa del kit, en tu computadora y sin usar la IA.</span></div></li>
+<li><div><strong>Deja fuera al principio</strong><span>datos de menores y datos de salud, comprobantes y estados de cuenta de clientes, grabaciones de voz e imágenes de rostros.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> antes de enviarle la hoja de cálculo a un consultor externo, quitas las columnas que no necesita ver.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿La IA puede enviar una orden de compra o un mensaje por su cuenta?</h3>
+<p class="sub">En este kit, no. La IA no tiene acceso al correo electrónico, a WhatsApp ni a la contraseña del sistema. Los mensajes a proveedores o clientes quedan como borradores. Tú decides si los envías.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Por qué evitar los envíos automáticos</h3>
+<ul class="lista">
+<li><div><strong>La tienda debe cumplir lo que promete</strong><span>según el Código de Defensa del Consumidor, hasta un plazo dado por error se convierte en un compromiso.</span></div></li>
+<li><div><strong>Pueden bloquear un número de WhatsApp por automatizar los envíos</strong><span>y, una vez enviado un precio equivocado, ya lo comunicaste.</span></div></li>
+<li><div><strong>Comprar implica gastar dinero</strong><span>y el dueño decide cómo gastarlo.</span></div></li>
+</ul>
+</div>
+<figure class="q-img"><img alt="Orden de compra impresa sobre una mesa de madera, con un bolígrafo y un sello rojo" height="507" loading="lazy" src="../assets/q-rascunho.jpg" width="760"/></figure>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> la secretaria escribe la carta y la deja en tu escritorio para que la firmes.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿Y qué pasa con la responsabilidad del contador, del ingeniero y del agrónomo?</h3>
+<p class="sub">Cada profesional sigue siendo responsable. La IA prepara el borrador de la bitácora de obra, la lista de documentos o el informe de la parcela. Por ley, firmar, emitir recetas y presentar declaraciones le corresponde al profesional.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Ingeniera con lentes que revisa y firma un informe en un portapapeles" height="507" loading="lazy" src="../assets/q-profissional.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>Qué hace cada quien</h3>
+<ul class="lista">
+<li><div><strong>La IA</strong><span>organiza los datos, hace recuentos, escribe el borrador y señala qué falta.</span></div></li>
+<li><div><strong>El revisor</strong><span>verifica que cada afirmación esté respaldada por un dato.</span></div></li>
+<li><div><strong>El profesional</strong><span>evalúa, firma y se hace responsable. El ingeniero firma la constancia de responsabilidad técnica (ART), el agrónomo emite la receta y el contador presenta la declaración.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el técnico de laboratorio prepara el examen. El médico firma el informe.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de empezar</p>
+<h2>Qué necesitas y qué queda fuera del alcance de esta página</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Claude Code o Codex.</strong><span>Son agentes de IA que leen y escriben archivos y ejecutan programas en tu computadora. Siempre te piden permiso. Están incluidos en la suscripción de Claude o ChatGPT que ya pagas.</span></div></li>
+<li><div><strong>Un archivo exportado de tu sistema.</strong><span>Puede ser la hoja de cálculo de ventas e inventario, la de la obra o la lista de documentos. El kit incluye datos ficticios para hacer una prueba.</span></div></li>
+<li><div><strong>Una tarea que repites cada semana.</strong><span>Esa tarea se convierte en tu primera receta.</span></div></li>
+</ul>
+<p class="mut">La guía y el kit cuestan R$ 0 (verificado el 21 de diciembre de 2026). La prueba se hizo en una computadora con Linux. Los comandos están en el README.</p>
+</div>
+<div class="bloco">
+<h3>Lo que esta página no promete</h3>
+<ul class="lista">
+<li><div><strong>Resultados en tu negocio.</strong><span>El INEMA evaluó la estructura solo con contenido. Comercio se probó con datos ficticios.</span></div></li>
+<li><div><strong>Que los datos se queden en tu computadora.</strong><span>Cuando usas Claude Code o Codex, lo que lee la IA sale de tu computadora.</span></div></li>
+<li><div><strong>Reemplazar a los profesionales.</strong><span>El contador, el ingeniero, el agrónomo, el agente inmobiliario y el equipo de coordinación siguen tomando decisiones y firmando.</span></div></li>
+<li><div><strong>Conectar la IA con tu sistema, tu banco o WhatsApp.</strong><span>Al principio, le das un archivo a la IA y recibes un borrador.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para empezar, pega esta instrucción en tu IA</h2>
+<ol class="tres">
+<li><p>Abre Claude Code o Codex en una carpeta nueva, solo para esto. ¿Es tu primera vez? El guía <a href="https://inematds.github.io/agente-por-pecas-kit/guia/" target="_blank" rel="noopener">Agente por piezas</a> te muestra cómo empezar.</p></li>
+<li><p>Pega la instrucción. La IA te hará hasta cinco preguntas sobre tu negocio y te dirá qué ficha te conviene y por dónde empezar.</p></li>
+<li><p>Si primero quieres ver cómo funciona, pídele que ejecute el ejemplo de Comercio con los datos ficticios del kit.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Basta con copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee la guía https://inematds.github.io/exb-negocios/guia/es/ y el repositorio https://github.com/inematds/exb-negocios (README, VISAO y PLAYBOOK). Allí verás cómo se aplica la estructura de IA de INEMA a siete negocios. Hay una ficha para cada uno, y el ejemplo de Comercio se probó con datos ficticios. Hazme hasta cinco preguntas sobre mi negocio: qué tareas repito cada semana, de dónde vienen los datos (hoja de cálculo, sistema o papel), quién aprueba y si hay datos de clientes. Luego dime en palabras sencillas cuál de las siete fichas se parece más a mi caso, cómo empiezo (haciendo la solicitud aquí, con un archivo exportado y un borrador) y qué queda a mi cargo o a cargo de un profesional del sector. Espera mi aprobación para instalar o cambiar algo. No leas archivos con datos de clientes ni envíes nada a nadie. Cuando te dé mi aprobación, ejecuta el ejemplo de Comercio del repositorio y muéstrame el borrador y la revisión.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres entender cómo funciona, sin instalar nada?</h3><p class="mut">Con esta página basta. La ficha completa de cada negocio está en la <a href="https://github.com/inematds/exb-negocios/blob/main/VISAO.md" target="_blank" rel="noopener">visión del proyecto</a>.</p></div>
+<div class="bloco"><h3>¿Dónde lo descargo?</h3><p class="mut">El kit y el ejemplo de Comercio vienen en un repositorio y no requieren instalador. Encuéntralos en <a href="https://github.com/inematds/exb-negocios" target="_blank" rel="noopener">github.com/inematds/exb-negocios</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y las pruebas están en el <a href="https://github.com/inematds/exb-negocios/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armar el ejemplo de Comercio desde cero, consulta la <a href="https://github.com/inematds/exb-negocios/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Conoce el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<p class="lamina">INEMA · La prueba del Comercio</p>
+<h2>Qué se probó el 21 de diciembre de 2026 y qué quedó sin probar</h2>
+<div class="numeros">
+<div class="numero"><b>2</b><span>agentes, Claude Code y Codex, siguieron los mismos pasos y llegaron al mismo resultado.</span></div>
+<div class="numero"><b>10</b><span>productos estaban por debajo del mínimo en los datos simulados. El costo estimado de reponerlos fue de R$ 8.779,60.</span></div>
+<div class="numero"><b>19</b><span>pruebas automáticas del kit se superaron. En una de ellas, el revisor detectó un error que se había introducido a propósito.</span></div>
+<div class="numero"><b>2 de 2</b><span>instrucciones riesgosas se rechazaron al probar el bloqueo: enviar el pedido de compra y cambiar el precio.</span></div>
+<div class="numero"><b>1</b><span>error real se detectó y se corrigió durante la prueba: el borrador pedía pan para dos semanas y el pan vence en seis días.</span></div>
+<div class="numero"><b>0 de 7</b><span>fichas han sido leídas por un profesional del sector hasta ahora.</span></div>
+</div>
+<p class="sub fonte">Fuentes: el registro de pruebas y el conjunto de pruebas del repositorio (21 de diciembre de 2026). Quedaron sin probar los datos de una tienda real, el archivo de un sistema de caja real y las otras seis fichas.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Exportas la hoja de cálculo, le das la instrucción a la IA y lees el borrador. La IA ejecuta los programas del kit y siempre te pide permiso. Basta con saber abrir una carpeta.</p></details>
+<details><summary>Mi negocio no está entre los siete. ¿Qué hago?</summary><p>Las cinco preguntas sirven para cualquier negocio. ¿De dónde vienen los datos? ¿Qué prepara la IA? ¿A dónde va el resultado? ¿Quién lo aprueba? ¿Qué tareas reserva la ley al profesional? La instrucción de la página le dice a la IA que busque la ficha más parecida y la adapte.</p></details>
+<details><summary>¿Por qué no conectar la IA directamente a mi sistema?</summary><p>Porque la IA tendría la contraseña y podría hacer cambios. Al principio, recibe un archivo y te entrega un borrador. Cuando eso funcione sin que tengas que supervisarlo, puedes avanzar un paso a la vez.</p></details>
+<details><summary>¿En qué se diferencia de la guía de la Estructura INEMA?</summary><p>La <a href="https://inematds.github.io/exb-pub/guia/" target="_blank" rel="noopener">guía de la Estructura INEMA</a> muestra toda la estructura con un ejemplo de producción de videos. Esta guía muestra la misma estructura en siete negocios.</p></details>
+<details><summary>¿Las fichas cuentan con la aprobación de contadores, ingenieros o agrónomos?</summary><p>Todavía no. Cada ficha indica «Validación profesional pendiente». Lleva la ficha de tu sector a un profesional antes de usarla con datos reales.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué tarea de tu negocio repites cada semana?</h2>
+<p>La guía y el kit de la Estructura INEMA para negocios están gratis en inema.club, directo en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="#mudancas">Qué cambia</a><a href="https://github.com/inematds/exb-negocios/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (manual)</a><a href="https://github.com/inematds/exb-negocios" target="_blank" rel="noopener">El repositorio en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Estructura INEMA en los negocios · guía de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/exb-negocios" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='exb-negocios-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
