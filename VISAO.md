@@ -1,4 +1,4 @@
-# exb-negocios — a Estrutura INEMA aplicada a outros negócios (VISÃO v0.2)
+# exb-negocios — a Estrutura INEMA aplicada a outros negócios (VISÃO v0.3)
 
 > **O que é medido e o que é proposto.** O INEMA mediu a estrutura só na produção de conteúdo (exb-pub, 20/12/2026). Este projeto é **aplicação proposta**. Cada item leva um selo:
 > - **MEDIDO**: rodou no INEMA, com data (só conteúdo);
@@ -7,7 +7,7 @@
 >
 > E mais uma marca: **validado por profissional do setor: sim/não**.
 >
-> v0.2 incorpora a revisão independente do Fable (20/12/2026: nota 6/10, aprovado com ajustes).
+> v0.3 incorpora a revisão independente do Fable (20/12/2026): rodada 1 nota 6/10, conferência da v0.2 nota 7/10.
 
 ## 1. A tese
 
@@ -36,9 +36,11 @@ O INEMA mediu isso só em conteúdo. Aqui está o desenho para sete negócios, e
 
 ## 3. Duas verdades que o exb-pub não precisou dizer
 
-**O motor é externo.** Claude Code e Codex rodam nos servidores dos provedores: tudo o que a IA lê sai da sua máquina. Não existe "o dado não sai do computador" sem modelo local, e pequeno negócio raramente tem servidor com GPU. Por isso, no AL3:
-- só **dado não pessoal** (estoque, vendas agregadas, cronograma) ou **dado anonimizado** (nome trocado por código antes de a IA ler);
-- dado de menor, de saúde, financeiro de terceiros: **fora do AL3**.
+**O motor é externo.** Claude Code e Codex rodam nos servidores dos provedores: tudo o que a IA lê sai da sua máquina. Não existe "o dado não sai do computador" sem modelo local, e pequeno negócio raramente tem servidor com GPU. Por isso, no AL3 a IA só lê:
+- **dado não pessoal** (estoque, vendas por produto, cronograma, calendário, lista de documentos sem o conteúdo);
+- ou **dado pseudonimizado**: um **script local, sem IA**, troca nome, CPF/CNPJ e endereço por um código antes de a IA ler, e a tabela código → pessoa fica só com você. Atenção: pela LGPD (art. 13, §4º) dado pseudonimizado **continua sendo dado pessoal**. Ele reduz o que vaza, mas não dispensa base legal nem consentimento.
+
+**Fora do AL3, sem exceção:** dado de menor, de saúde, valores financeiros de terceiros (notas, extratos), voz e rosto de pessoas. Essas entradas só entram com modelo local ou com contrato e autorização formais, e isso já não é o começo.
 
 **A trava do setor é estrutural, não um aviso.** O gancho `trava.py` só confere comandos de terminal. Escrever "não emita dose" no AGENTS.md é pedido, e a regra 2 diz que pedido não basta. A trava de verdade é a IA **não ter o meio**:
 - sem credencial (nada de certificado digital, senha de ERP, e-CAC, conta bancária);
@@ -68,63 +70,126 @@ Pela régua do exb-pub: **AL3** = terminal + arquivo exportado + rascunho; **AL4
 
 ## 5. Os sete negócios
 
-### 5.1 Comércio — estoque e vendas · **será TESTADO (dados fictícios)** · validado por profissional: não
-- **Papéis:** o dono pede, aprova e decide. Ninguém assina.
-- **Entrada:** exportação CSV do PDV (vendas e estoque). Dado não pessoal.
-- **Linha:** lê o CSV → curva ABC → produtos abaixo do mínimo → lista de reposição → rascunho do pedido ao fornecedor.
-- **Revisor:** reconta quantidades e totais direto do CSV.
-- **Portão:** o dono lê o rascunho; ele mesmo envia o pedido.
-- **Saída:** `saida/AAAA-MM-DD-reposicao.md` e `.csv`.
-- **Reservado ao humano:** comprar, mudar preço, dar desconto ou prometer ao cliente (CDC: oferta vincula).
-- **AL3:** o dono roda a skill no terminal com o CSV da semana. **AL4:** pede pelo bot. **AL5:** rotina semanal de estoque mínimo.
-- **Cortado:** resposta automática de FAQ ao cliente. Informação errada sobre troca ou prazo vincula a loja.
+Ordem: do mais fácil de começar ao mais delicado. Em todas as fichas, no AL3, o **canal interno é o terminal** (o dono roda a skill) e **não existe canal do cliente final** (a IA nunca fala com cliente).
 
-### 5.2 Contabilidade — conferência documental · PROPOSTO · profissional: não
-- **Papéis:** o auxiliar pede; o contador (CRC) aprova e responde pela escrituração.
-- **Entrada:** pasta de XML de notas e extrato em CSV/OFX. **Dado de terceiros, sob sigilo profissional:** no AL3, só com cliente que autorizou por escrito e com CNPJ/nome trocados por código.
-- **Linha:** classifica as notas → confere com o extrato → lista de divergências e documentos faltando → rascunho do e-mail ao cliente.
-- **Revisor:** reconta as divergências por outro caminho (soma por CFOP × extrato).
-- **Reservado ao contador:** transmitir declaração, usar certificado digital, acessar o e-CAC, alterar lançamento fechado.
-- **AL4:** alerta de prazo de obrigações. **AL5:** ronda de documentos que não chegaram.
+### 5.1 Comércio — estoque e vendas · PROPOSTO (será o kit TESTADO com dados fictícios) · validado por profissional: não
 
-### 5.3 Engenharia — diário de obra · PROPOSTO · profissional: não
-- **Papéis:** o mestre de obras manda; o engenheiro responsável aprova e assina.
-- **Entrada:** fotos e áudio do dia. A transcrição usa um modelo de transcrição (local, se houver GPU; senão, o áudio sai da máquina e é preciso dizer isso).
-- **Linha:** transcreve → organiza as fotos por etapa → rascunho do diário de obra → lista "etapas do cronograma sem registro hoje".
-- **Revisor:** confere se cada afirmação do diário tem foto ou fala por trás.
-- **Reservado ao engenheiro:** avaliar atraso ou qualidade (é juízo técnico), laudo, alteração de projeto, ART/RRT. A IA aponta "sem registro", não "atrasado".
+| Campo | No Comércio |
+|---|---|
+| Papéis | o dono pede, aprova e decide; ninguém assina |
+| Entrada de dados | exportação CSV do PDV (vendas e estoque por produto) |
+| Dado sensível | nenhum: só produto, quantidade e valor; sem nome de cliente |
+| Canal interno | AL3 terminal · AL4 bot |
+| Canal do cliente final | nenhum (cortado: resposta automática de FAQ; informação errada sobre troca ou prazo vincula a loja, CDC art. 30) |
+| Regras e saber | AGENTS.md do comércio + skill `reposicao` + tabela de estoque mínimo e fornecedores |
+| Linha de produção | lê o CSV → curva ABC → abaixo do mínimo → lista de reposição → rascunho do pedido ao fornecedor |
+| Revisor | reconta quantidades e totais direto do CSV, por outro caminho |
+| Portão | o dono lê o rascunho e ele mesmo envia o pedido |
+| Saída | `saida/AAAA-MM-DD-reposicao.md` e `.csv` |
+| Reservado ao humano | comprar, mudar preço, dar desconto, prometer ao cliente |
+| Degraus | **AL3** skill no terminal com o CSV da semana · **AL4** pede pelo bot, revisor automático · **AL5** rotina semanal de estoque mínimo com resumo da manhã |
 
-### 5.4 Imobiliária — acompanhamento de leads · PROPOSTO · profissional: não
-- **Papéis:** o corretor (CRECI) pede, aprova e envia.
-- **Entrada:** planilha de leads e planilha da carteira de imóveis. **Dado pessoal:** só com o consentimento do lead registrado; no AL3, o nome vira código.
-- **Linha:** ficha do lead → imóveis da carteira que batem → rascunho da mensagem com 3 sugestões → lembrete de retorno em 3 e 7 dias.
-- **Revisor:** confere se cada imóvel sugerido existe e se preço e endereço batem com a carteira.
-- **Portão:** o corretor cola a mensagem ele mesmo. A IA não opera o WhatsApp (risco de bloqueio do número e de mensagem com preço errado).
-- **Reservado ao corretor:** preço, condição, proposta.
+### 5.2 Escola — comunicação com as famílias · PROPOSTO · validado por profissional: não
 
-### 5.5 Agricultura — relatório operacional · PROPOSTO · profissional: não
-- **Papéis:** o produtor pede; o agrônomo aprova o que for recomendação.
-- **Entrada:** planilha de chuva, aplicações e estoque de insumos. **O gargalo real é a planilha estar em dia**: a skill começa apontando o que falta preencher.
-- **Linha:** planilha → relatório de 1 página da semana por talhão → estoque de insumo abaixo do mínimo.
-- **Revisor:** confere cada número contra a planilha de origem.
-- **Reservado ao agrônomo:** receituário agronômico, dose, recomendação de defensivo.
-- **Cortado:** diagnóstico de praga por foto.
-- **AL4/AL5:** alerta de clima exige serviço de previsão (API): só com autorização.
+| Campo | Na Escola |
+|---|---|
+| Papéis | a secretaria pede; a coordenação aprova |
+| Entrada de dados | calendário escolar e modelos de comunicado |
+| Dado sensível | nenhum no AL3: nenhum dado de aluno entra |
+| Canal interno | AL3 terminal · AL4 bot da secretaria |
+| Canal do cliente final | nenhum: a escola envia pelo app/WhatsApp dela |
+| Regras e saber | AGENTS.md da escola + skill `comunicado` + modelos e tom da escola |
+| Linha de produção | evento → comunicado coletivo → versão curta para app → checklist de envio |
+| Revisor | confere data, turma, horário e tom contra o calendário |
+| Portão | a coordenação aprova cada comunicado |
+| Saída | `saida/AAAA-MM-DD-comunicado-<evento>.md` |
+| Reservado à escola | contato sobre aluno específico, nota, frequência, sanção (cortado: "alunos em risco", que seria perfilamento de menor, LGPD art. 14) |
+| Degraus | **AL3** comunicado no terminal · **AL4** pedido pelo bot com prévia · **AL5** rotina mensal que prepara os comunicados do calendário |
 
-### 5.6 Escola — comunicação com as famílias · PROPOSTO · profissional: não
-- **Papéis:** a secretaria pede; a coordenação aprova.
-- **Entrada:** calendário escolar e modelos de comunicado. **Sem dado de aluno no AL3.**
-- **Linha:** evento → comunicado coletivo → versão curta para o app/WhatsApp da escola → checklist de envio.
-- **Revisor:** confere data, turma, horário e tom.
-- **Reservado à escola:** contato com família sobre aluno específico, nota, frequência, sanção.
-- **Cortado:** "alunos em risco" a partir de notas e faltas. É perfilamento de menor (LGPD art. 14) com motor externo.
+### 5.3 Agricultura — relatório operacional · PROPOSTO · validado por profissional: não
 
-### 5.7 Consultoria — diagnóstico e acompanhamento · PROPOSTO · profissional: não
-- **Papéis:** o consultor pede e aprova antes de o cliente ver.
-- **Entrada:** respostas do questionário e indicadores do cliente, sob confidencialidade contratual; uma pasta por cliente, nunca misturadas.
-- **Linha:** questionário → indicadores → rascunho de diagnóstico com 3 prioridades → plano de 90 dias.
-- **Revisor:** confere se cada recomendação tem um dado do cliente por trás.
-- **Observação:** é o caso mais parecido com conteúdo, por isso demonstra pouco de novo. Fica no fim.
+| Campo | Na Agricultura |
+|---|---|
+| Papéis | o produtor pede e aprova o relatório; o agrônomo aprova o que for recomendação |
+| Entrada de dados | planilha de chuva, aplicações e estoque de insumos (o gargalo real é a planilha estar em dia; a skill começa apontando o que falta preencher) |
+| Dado sensível | nenhum: dado da propriedade, sem pessoas |
+| Canal interno | AL3 terminal · AL4 bot no celular, no campo |
+| Canal do cliente final | nenhum |
+| Regras e saber | AGENTS.md do campo + skill `relatorio-talhao` + lista de talhões e insumos |
+| Linha de produção | planilha → relatório de 1 página da semana por talhão → insumo abaixo do mínimo |
+| Revisor | confere cada número contra a planilha de origem |
+| Portão | o produtor lê; recomendação técnica só com o agrônomo |
+| Saída | `saida/AAAA-MM-DD-talhoes.md` |
+| Reservado ao agrônomo | receituário agronômico, dose, recomendação de defensivo (cortado: diagnóstico de praga por foto) |
+| Degraus | **AL3** relatório no terminal · **AL4** pedido pelo bot · **AL5** rotina semanal; alerta de clima exige serviço de previsão (API), só com autorização |
+
+### 5.4 Engenharia — diário de obra · PROPOSTO · validado por profissional: não
+
+| Campo | Na Engenharia |
+|---|---|
+| Papéis | o mestre de obras registra; o engenheiro responsável aprova e assina |
+| Entrada de dados | **AL3: texto** do mestre (o que foi feito, por etapa) e a planilha do cronograma. Fotos sem pessoas identificáveis. Áudio e rosto ficam fora do AL3 (voz é dado pessoal) |
+| Dado sensível | trabalhadores: nenhum nome entra; equipe por função ("2 pedreiros") |
+| Canal interno | AL3 terminal · AL4 bot do mestre de obras |
+| Canal do cliente final | nenhum: o engenheiro envia o relatório ao cliente |
+| Regras e saber | AGENTS.md da obra + skill `diario-obra` + cronograma e lista de etapas |
+| Linha de produção | texto do dia → rascunho do diário de obra → lista "etapas do cronograma sem registro hoje" |
+| Revisor | confere se cada afirmação do diário tem fala ou foto por trás |
+| Portão | o engenheiro revisa e assina o diário |
+| Saída | `saida/AAAA-MM-DD-diario.md` |
+| Reservado ao engenheiro | julgar atraso ou qualidade (a IA diz "sem registro", não "atrasado"), laudo, alteração de projeto, ART/RRT |
+| Degraus | **AL3** diário a partir de texto · **AL4** bot recebe texto e foto · **AL5** relatório semanal pronto para o engenheiro revisar; áudio só com transcrição local |
+
+### 5.5 Consultoria — diagnóstico e acompanhamento · PROPOSTO · validado por profissional: não
+
+| Campo | Na Consultoria |
+|---|---|
+| Papéis | o consultor pede e aprova antes de o cliente ver |
+| Entrada de dados | questionário e indicadores **agregados** da empresa cliente (faturamento, margem, prazo médio), sem dado de pessoas |
+| Dado sensível | dado da empresa sob confidencialidade contratual: o script local troca o nome da empresa por código; uma pasta por cliente, nunca misturadas; só com autorização do cliente no contrato |
+| Canal interno | AL3 terminal · AL4 bot do consultor |
+| Canal do cliente final | nenhum: o consultor apresenta |
+| Regras e saber | AGENTS.md da consultoria + skill `diagnostico` + o método do consultor |
+| Linha de produção | questionário → indicadores → rascunho de diagnóstico com 3 prioridades → plano de 90 dias |
+| Revisor | confere se cada recomendação tem um dado do cliente por trás |
+| Portão | o consultor aprova o diagnóstico |
+| Saída | `saida/<codigo-cliente>/AAAA-MM-DD-diagnostico.md` |
+| Reservado ao consultor | a recomendação final e o que vai ao cliente |
+| Degraus | **AL3** diagnóstico no terminal · **AL4** pedido pelo bot · **AL5** rotina mensal com os indicadores do acompanhamento |
+
+### 5.6 Imobiliária — acompanhamento de leads · PROPOSTO · validado por profissional: não
+
+| Campo | Na Imobiliária |
+|---|---|
+| Papéis | o corretor (CRECI) pede, aprova e envia |
+| Entrada de dados | planilha de leads e planilha da carteira de imóveis |
+| Dado sensível | dado pessoal do lead: o script local troca nome e telefone por código; só leads com consentimento registrado (pseudonimizado continua sendo dado pessoal) |
+| Canal interno | AL3 terminal · AL4 bot do corretor |
+| Canal do cliente final | nenhum: o corretor cola a mensagem no WhatsApp dele (automatizar o número arrisca bloqueio e mensagem com preço errado) |
+| Regras e saber | AGENTS.md da imobiliária + skill `acompanha-lead` + carteira de imóveis |
+| Linha de produção | ficha do lead → imóveis que batem → rascunho da mensagem com 3 sugestões → lembrete de retorno em 3 e 7 dias |
+| Revisor | confere se cada imóvel existe e se preço e endereço batem com a carteira |
+| Portão | o corretor lê e envia, mensagem por mensagem |
+| Saída | `saida/AAAA-MM-DD-<codigo-lead>.md` |
+| Reservado ao corretor | preço, condição, proposta |
+| Degraus | **AL3** rascunho no terminal · **AL4** bot com a lista de retornos do dia · **AL5** rotina diária "leads sem retorno há 48 h" |
+
+### 5.7 Contabilidade — controle de documentos · PROPOSTO · validado por profissional: não
+
+| Campo | Na Contabilidade |
+|---|---|
+| Papéis | o auxiliar pede; o contador (CRC) aprova e responde pela escrituração |
+| Entrada de dados | **AL3: só a lista** dos documentos recebidos (tipo, mês, quantidade), gerada por script local a partir da pasta. A IA não lê XML nem extrato: valores de terceiros ficam fora do AL3 |
+| Dado sensível | nome e CNPJ do cliente trocados por código pelo script; sigilo profissional |
+| Canal interno | AL3 terminal · AL4 bot do escritório |
+| Canal do cliente final | nenhum: o contador envia o pedido de documentos |
+| Regras e saber | AGENTS.md do escritório + skill `documentos-do-mes` + lista do que cada cliente deve entregar |
+| Linha de produção | lista recebida × lista esperada → o que falta por cliente → rascunho do e-mail pedindo o que falta |
+| Revisor | reconta o que falta direto da pasta |
+| Portão | o contador lê e envia |
+| Saída | `saida/AAAA-MM/<codigo-cliente>-faltando.md` |
+| Reservado ao contador | conferir valores, escriturar, transmitir declaração, usar certificado digital, acessar o e-CAC |
+| Degraus | **AL3** checklist de documentos · **AL4** alerta de prazo de obrigações · **AL5** ronda mensal; conferir notas × extrato só com modelo local ou contrato formal |
 
 ## 6. O que não prometemos
 
@@ -132,7 +197,7 @@ Pela régua do exb-pub: **AL3** = terminal + arquivo exportado + rascunho; **AL4
 - Não substituímos contador, engenheiro, agrônomo, corretor nem a coordenação.
 - Não dizemos que o dado fica na sua máquina: com Claude Code ou Codex, ele sai.
 - Não ligamos a IA ao seu ERP, banco, WhatsApp ou certificado digital no AL3.
-- Antes de publicar, cada ficha PROPOSTO pede a leitura de um profissional do setor. Enquanto isso não acontecer, ela mostra "validado por profissional: não".
+- Cada ficha PROPOSTO pode sair no guia, mas sempre com o selo "validado por profissional: não". Só a leitura de um profissional do setor troca o selo para "sim".
 
 ## 7. Entregas (as três visões)
 
@@ -142,10 +207,10 @@ Pela régua do exb-pub: **AL3** = terminal + arquivo exportado + rascunho; **AL4
 
 ## 8. Ordem de trabalho
 
-1. 🧠 Nei aprova esta visão (v0.2).
+1. 🧠 Nei aprova esta visão (v0.3).
 2. 🤖 Construir o kit do Comércio + CSV fictício e testar com Claude Code e Codex → selo TESTADO.
 3. 🤖 PLAYBOOK.md a partir do que rodou.
 4. ⚙️/🤖 Guia PT (skill `projetos-landing-guia`) → EN/ES pelo `inema-traduz`.
 5. 🤖 Revisão independente da página.
-6. 🧠 Leitura por profissionais do setor (opcional antes da v1; o selo diz o estado).
+6. 🧠 Leitura por profissionais do setor: não trava a publicação; é o que troca o selo de cada ficha para "validado: sim".
 7. 🧠 Publicar: repo `inematds/exb-negocios` + Pages + card no portal, com link a partir do exb-pub.
