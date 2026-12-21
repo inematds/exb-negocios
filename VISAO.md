@@ -1,4 +1,4 @@
-# exb-negocios — a Estrutura INEMA aplicada a outros negócios (VISÃO v0.3)
+# exb-negocios — a Estrutura INEMA aplicada a outros negócios (VISÃO v0.4)
 
 > **O que é medido e o que é proposto.** O INEMA mediu a estrutura só na produção de conteúdo (exb-pub, 20/12/2026). Este projeto é **aplicação proposta**. Cada item leva um selo:
 > - **MEDIDO**: rodou no INEMA, com data (só conteúdo);
@@ -7,7 +7,7 @@
 >
 > E mais uma marca: **validado por profissional do setor: sim/não**.
 >
-> v0.3 incorpora a revisão independente do Fable (20/12/2026): rodada 1 nota 6/10, conferência da v0.2 nota 7/10.
+> v0.3 incorpora a revisão independente do Fable (20/12/2026): rodada 1 nota 6/10, conferência da v0.2 nota 7/10, conferência da v0.3 aprovada 8/10 (dois ajustes aplicados na v0.4).
 
 ## 1. A tese
 
@@ -40,7 +40,9 @@ O INEMA mediu isso só em conteúdo. Aqui está o desenho para sete negócios, e
 - **dado não pessoal** (estoque, vendas por produto, cronograma, calendário, lista de documentos sem o conteúdo);
 - ou **dado pseudonimizado**: um **script local, sem IA**, troca nome, CPF/CNPJ e endereço por um código antes de a IA ler, e a tabela código → pessoa fica só com você. Atenção: pela LGPD (art. 13, §4º) dado pseudonimizado **continua sendo dado pessoal**. Ele reduz o que vaza, mas não dispensa base legal nem consentimento.
 
-**Fora do AL3, sem exceção:** dado de menor, de saúde, valores financeiros de terceiros (notas, extratos), voz e rosto de pessoas. Essas entradas só entram com modelo local ou com contrato e autorização formais, e isso já não é o começo.
+**Fora do AL3, sem exceção:** dado de menor, de saúde, documentos financeiros de terceiros (notas, extratos, dados bancários), voz e rosto de pessoas. Essas entradas só entram com modelo local ou com contrato e autorização formais, e isso já não é o começo. Indicadores agregados que uma empresa cliente entrega sobre ela mesma (faturamento, margem), com autorização no contrato, podem entrar no AL3, como na Consultoria.
+
+**Texto livre e foto não têm trava completa.** O script local troca o que está em colunas (nome, CPF, telefone, endereço). Num texto livre ele só procura padrões (CPF, telefone, e-mail, nomes de uma lista sua) e para a leitura quando acha algum; o que ele não reconhece passa. Foto não tem script: um humano olha antes de a IA ler. Por isso, no AL3, prefira planilha a texto livre e não use fotos com pessoas.
 
 **A trava do setor é estrutural, não um aviso.** O gancho `trava.py` só confere comandos de terminal. Escrever "não emita dose" no AGENTS.md é pedido, e a regra 2 diz que pedido não basta. A trava de verdade é a IA **não ter o meio**:
 - sem credencial (nada de certificado digital, senha de ERP, e-CAC, conta bancária);
@@ -134,7 +136,7 @@ Ordem: do mais fácil de começar ao mais delicado. Em todas as fichas, no AL3, 
 | Canal do cliente final | nenhum: o engenheiro envia o relatório ao cliente |
 | Regras e saber | AGENTS.md da obra + skill `diario-obra` + cronograma e lista de etapas |
 | Linha de produção | texto do dia → rascunho do diário de obra → lista "etapas do cronograma sem registro hoje" |
-| Revisor | confere se cada afirmação do diário tem fala ou foto por trás |
+| Revisor | confere se cada afirmação do diário tem uma linha do texto do mestre ou uma foto por trás |
 | Portão | o engenheiro revisa e assina o diário |
 | Saída | `saida/AAAA-MM-DD-diario.md` |
 | Reservado ao engenheiro | julgar atraso ou qualidade (a IA diz "sem registro", não "atrasado"), laudo, alteração de projeto, ART/RRT |
@@ -207,7 +209,7 @@ Ordem: do mais fácil de começar ao mais delicado. Em todas as fichas, no AL3, 
 
 ## 8. Ordem de trabalho
 
-1. 🧠 Nei aprova esta visão (v0.3).
+1. 🧠 Nei aprova esta visão (v0.4).
 2. 🤖 Construir o kit do Comércio + CSV fictício e testar com Claude Code e Codex → selo TESTADO.
 3. 🤖 PLAYBOOK.md a partir do que rodou.
 4. ⚙️/🤖 Guia PT (skill `projetos-landing-guia`) → EN/ES pelo `inema-traduz`.
