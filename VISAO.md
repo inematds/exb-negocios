@@ -55,7 +55,7 @@ Toda mensagem a cliente é rascunho. Sem exceção "o pedido já vale como OK".
 |---|---|
 | Papéis | quem pede · quem aprova · quem assina (responsável técnico) |
 | Entrada de dados | de onde vem e em que formato (CSV, XML, planilha, áudio) |
-| Dado sensível | tem? como anonimiza? |
+| Dado sensível | tem? como o script local pseudonimiza antes de a IA ler? |
 | Canal interno (2) | por onde o dono pede (terminal no AL3; bot no AL4) |
 | Canal do cliente final | existe? (no AL3: nenhum; a IA não fala com cliente) |
 | Regras e saber (4) | skill do setor, tabela, modelo de documento |
