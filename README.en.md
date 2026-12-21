@@ -26,7 +26,7 @@ Full guide at **https://inematds.github.io/exb-negocios/guia/en/**
 | View | Where | What it covers |
 |---|---|---|
 | **Roadmap** (understand) | [the guide](https://inematds.github.io/exb-negocios/guia/en/) and [VISAO.md](VISAO.md) (in Portuguese) | the case for five changes, what changes across the 8 rules, the seven worksheets, and where to start |
-| **Playbook** (build from scratch) | [PLAYBOOK.md](PLAYBOOK.md) (in Portuguese) | from an empty folder to the Retail replenishment report, with a reviewer and a weekly routine |
+| **Playbook** (build from scratch) | [PLAYBOOK.en.md](PLAYBOOK.en.md) | from an empty folder to the Retail replenishment report, with a reviewer and a weekly routine |
 | **Kit** (ready-to-use components) | this repository | `kit/` (worksheets, rules, pseudonymization) and `segmentos/comercio/` (the tested case) |
 
 ## The seven worksheets

@@ -26,7 +26,7 @@ Guía completa: **https://inematds.github.io/exb-negocios/guia/es/**
 | Perspectiva | Dónde | Qué incluye |
 |---|---|---|
 | **Roadmap** (entender) | [la guía](https://inematds.github.io/exb-negocios/guia/es/) y [VISAO.md](VISAO.md) (en portugués) | la tesis de los cinco cambios, qué cambia en las 8 reglas, las siete fichas y por dónde empezar |
-| **Playbook** (construir desde cero) | [PLAYBOOK.md](PLAYBOOK.md) (en portugués) | desde la carpeta vacía hasta el informe de reposición de Comercio, con revisor y rutina semanal |
+| **Playbook** (construir desde cero) | [PLAYBOOK.es.md](PLAYBOOK.es.md) | desde la carpeta vacía hasta el informe de reposición de Comercio, con revisor y rutina semanal |
 | **Kit** (las piezas listas para usar) | este repositorio | `kit/` (fichas, reglas, seudonimización) y `segmentos/comercio/` (el caso probado) |
 
 ## Las siete fichas
