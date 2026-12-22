@@ -2,7 +2,7 @@
 
 **🇪🇸 Español** · [Guía](https://inematds.github.io/exb-negocios/guia/es/) · [README](README.es.md) · [Visión](VISAO.md) (en portugués)
 
-Este es el «Playbook» de las tres visiones de INEMA. El **Roadmap** (entender) está en la [guía](https://inematds.github.io/exb-negocios/guia/es/). El **Kit** es este repositorio. La estructura básica (reglas, restricción, registros, ronda de revisión) está en el [playbook de exb-pub](https://github.com/inematds/exb-pub/blob/main/PLAYBOOK.md). Aquí se aplica a un caso de negocio.
+Este es el «Playbook» de las tres visiones de INEMA. El **Roadmap** (entender) está en la [guía](https://inematds.github.io/exb-negocios/guia/es/). El **Kit** es este repositorio. La estructura básica (reglas, restricción, registros, ronda de revisión) está en el [playbook de exb-pub](https://github.com/inematds/exb-pub/blob/main/PLAYBOOK.es.md). Aquí se aplica a un caso de negocio.
 
 ## 1. Lo que vas a construir
 

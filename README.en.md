@@ -6,9 +6,9 @@
 
 ## What it is
 
-[exb-pub](https://inematds.github.io/exb-pub/guia/) shows the AI framework INEMA uses every day, with content production as an example. This project applies the same framework to seven sectors: retail, education, agriculture, engineering, consulting, real estate, and accounting. Each has a worksheet that explains where the data comes from, what AI prepares, who approves it, and what remains the professional’s responsibility. Retail comes with a kit tested end to end using fictional data. All you need is Claude Code or Codex through your subscription and a file exported from your system.
+[exb-pub](https://inematds.github.io/exb-pub/guia/en/) shows the architecture INEMA uses to produce its own projects, with AI as a part you can swap out. This project applies the same framework to seven sectors: retail, education, agriculture, engineering, consulting, real estate, and accounting. Each has a worksheet that explains where the data comes from, what AI prepares, who approves it, and what remains the professional’s responsibility. Retail comes with a kit tested end to end using fictional data. All you need is Claude Code or Codex through your subscription and a file exported from your system.
 
-**What was measured and what is proposed.** INEMA measured the framework only in content production. Here, Retail is **TESTED with fictional data** (21/12/2026). The other six worksheets are **PROPOSED**. None of the seven has been validated by an industry professional yet.
+**What was measured and what is proposed.** INEMA has only measured the framework while producing its own projects (software, kits, courses, and videos). Here, Retail is **TESTED with fictional data** (21/12/2026). The other six worksheets are **PROPOSED**. None of the seven has been validated by an industry professional yet.
 
 **Prompt to paste into your AI (Claude Code or Codex):**
 

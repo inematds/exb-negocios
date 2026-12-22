@@ -6,9 +6,9 @@
 
 ## Qué es
 
-El proyecto [exb-pub](https://inematds.github.io/exb-pub/guia/) muestra la estructura de IA que el INEMA usa todos los días, con la producción de contenido como ejemplo. Este proyecto aplica la misma estructura a siete sectores: comercio, educación, agricultura, ingeniería, consultoría, bienes raíces y contabilidad. Para cada uno, una ficha indica de dónde vienen los datos, qué prepara la IA, quién aprueba y qué queda a cargo del profesional. El caso de Comercio incluye un kit probado de principio a fin con datos ficticios. Para usarlo, basta con el Claude Code o el Codex de tu suscripción y un archivo exportado de tu sistema.
+El proyecto [exb-pub](https://inematds.github.io/exb-pub/guia/es/) muestra la arquitectura que INEMA usa para producir sus propios proyectos, con la IA como una pieza que se puede cambiar. Este proyecto aplica la misma estructura a siete sectores: comercio, educación, agricultura, ingeniería, consultoría, bienes raíces y contabilidad. Para cada uno, una ficha indica de dónde vienen los datos, qué prepara la IA, quién aprueba y qué queda a cargo del profesional. El caso de Comercio incluye un kit probado de principio a fin con datos ficticios. Para usarlo, basta con el Claude Code o el Codex de tu suscripción y un archivo exportado de tu sistema.
 
-**Qué se midió y qué se propone.** El INEMA midió la estructura solo en la producción de contenido. Aquí, el caso de Comercio está **PROBADO con datos ficticios** (21/12/2026). Las otras seis fichas están **PROPUESTAS**. Ninguna ha sido validada todavía por un profesional del sector.
+**Qué se midió y qué se propone.** INEMA solo midió la estructura al producir sus propios proyectos (sistemas, kits, cursos y videos). Aquí, el caso de Comercio está **PROBADO con datos ficticios** (21/12/2026). Las otras seis fichas están **PROPUESTAS**. Ninguna ha sido validada todavía por un profesional del sector.
 
 **Solicitud para pegar en tu IA (Claude Code o Codex):**
 

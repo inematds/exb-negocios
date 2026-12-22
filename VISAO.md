@@ -1,7 +1,7 @@
 # exb-negocios — a Estrutura INEMA aplicada a outros negócios (VISÃO v0.4)
 
-> **O que é medido e o que é proposto.** O INEMA mediu a estrutura só na produção de conteúdo (exb-pub, 20/12/2026). Este projeto é **aplicação proposta**. Cada item leva um selo:
-> - **MEDIDO**: rodou no INEMA, com data (só conteúdo);
+> **O que é medido e o que é proposto.** O INEMA mediu a estrutura só na produção dos próprios projetos: sistemas, kits, cursos e vídeos (exb-pub, 20/12/2026). Este projeto é **aplicação proposta**. Cada item leva um selo:
+> - **MEDIDO**: rodou no INEMA, com data (só na produção dos próprios projetos);
 > - **TESTADO (dados fictícios)**: o kit rodou de ponta a ponta com dados inventados;
 > - **PROPOSTO**: desenho, ainda sem teste.
 >
@@ -19,7 +19,7 @@ A estrutura é a mesma: regras, receita (skill), revisor independente, portão d
 4. **quem aprova** (o dono, o corretor, a coordenação, o engenheiro responsável);
 5. **o que a lei reserva ao profissional** (CRC, CREA/ART, receituário agronômico, CRECI, CDC, LGPD).
 
-O INEMA mediu isso só em conteúdo. Aqui está o desenho para sete negócios, e um deles (Comércio) será testado com dados fictícios.
+O INEMA mediu isso só na produção dos próprios projetos. Aqui está o desenho para sete negócios, e um deles (Comércio) será testado com dados fictícios.
 
 ## 2. O que muda nas 8 regras
 

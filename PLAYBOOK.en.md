@@ -2,7 +2,7 @@
 
 **🇺🇸 English** · [Guide](https://inematds.github.io/exb-negocios/guia/en/) · [README](README.en.md) · [Overview (in Portuguese)](VISAO.md)
 
-This is the "Playbook" of INEMA's three views. The **Roadmap** (understand) is in the [guide](https://inematds.github.io/exb-negocios/guia/en/). The **Kit** is this repository. The [exb-pub playbook](https://github.com/inematds/exb-pub/blob/main/PLAYBOOK.md) lays out the basic structure (rules, safeguards, skills, logs, and routine checks). Here, you'll apply it to a business use case.
+This is the "Playbook" of INEMA's three views. The **Roadmap** (understand) is in the [guide](https://inematds.github.io/exb-negocios/guia/en/). The **Kit** is this repository. The [exb-pub playbook](https://github.com/inematds/exb-pub/blob/main/PLAYBOOK.en.md) lays out the basic structure (rules, safeguards, skills, logs, and routine checks). Here, you'll apply it to a business use case.
 
 ## 1. What you'll build
 
