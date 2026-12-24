@@ -43,6 +43,28 @@ Full guide at **https://inematds.github.io/exb-negocios/guia/en/**
 
 **Where can I download it?** Get it directly from the repository at https://github.com/inematds/exb-negocios. No installer is required.
 
+## What’s in the kit
+
+This kit helps you use AI to run your business: see what changes, what you’re still responsible for, and how to start with a draft, using retail as the tested example. Here’s what you get:
+
+**The main components**
+
+- **[Seven business profiles (in Portuguese)](VISAO.md)**: show where the data comes from, what the AI prepares, who approves it, and what the law requires a professional to do. Only retail was tested.
+- **[Table of the eight rules](kit/fichas.py)**: shows which rules of the INEMA Framework stay the same and which adapt when you apply it to a business.
+- **[Ready-to-use prompt for your AI](kit/__main__.py)**: asks the AI to ask you up to five questions, point you to the business profile closest to your situation, and suggest where to start.
+- **[Inventory restocking](segmentos/comercio/reposicao.py)**: reads the sales and inventory spreadsheets, lists products below minimum stock, and prepares a draft purchase order for each supplier.
+- **[Restocking reviewer](segmentos/comercio/revisor.py)**: checks the draft against the spreadsheets and flags stock, case quantity, or cost errors, missing products, and orders for more perishables than the store can sell before they expire.
+- **[Restocking instructions (the skill) (in Portuguese)](segmentos/comercio/.claude/skills/reposicao/SKILL.md)**: guides the AI step by step through checking the files, doing the math, running the reviewer, and giving you a short summary without sending anything.
+- **[Replacing personal data with codes](kit/pseudonimiza.py)**: replaces values in the columns you specify with codes and stops if it finds a Brazilian individual or business tax ID (CPF or CNPJ), phone number, or email address in another column. Names in free text pass through.
+
+**What else is included**
+
+- **[Retail playbook](PLAYBOOK.en.md)**: shows you how to set up restocking from an empty folder and verify each step, in Portuguese, English, and Spanish.
+- **[Monday routine](segmentos/comercio/rotinas)**: prepares the draft and runs the reviewer every Monday at 7 a.m. once you enable the schedule on Linux.
+- **[Fictional test data](segmentos/comercio/dados)**: includes 91 days of sales and inventory for 26 products from a fictional grocery store, so you can test without using your own data.
+- **[Sample draft purchase orders](segmentos/comercio/exemplos)**: shows the results from the fictional data: 10 products below minimum stock and the text of each supplier’s purchase order.
+- **[Automated tests](tests/test_kit.py)**: run 19 checks covering the business profiles, the restocking calculations, the reviewer, and the replacement of personal data with codes.
+
 ---
 
 ## Technical setup

@@ -43,6 +43,28 @@ Guía completa: **https://inematds.github.io/exb-negocios/guia/es/**
 
 **¿Dónde descargarlo?** No hay instalador. Todo está en este repositorio, https://github.com/inematds/exb-negocios.
 
+## Qué incluye el kit
+
+Este kit te ayuda a usar la IA en el trabajo diario de tu negocio, ver qué cambia y qué queda en tus manos, y empezar con un borrador. El comercio es el ejemplo que se probó. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Siete fichas de negocio (en portugués)](VISAO.md)**: muestran de dónde salen los datos, qué prepara la IA, quién aprueba y qué reserva la ley al profesional. Solo se probó en el comercio.
+- **[Tabla de las 8 reglas](kit/fichas.py)**: muestra qué reglas de la Estructura INEMA se mantienen y cuáles se adaptan al trabajo de un negocio.
+- **[Instrucción lista para tu IA](kit/__main__.py)**: le pide a la IA que te haga hasta cinco preguntas, identifique la ficha que más se parece a tu caso y te sugiera por dónde empezar.
+- **[Reposición de inventario](segmentos/comercio/reposicao.py)**: lee las hojas de cálculo de ventas e inventario, lista los productos por debajo del mínimo y prepara un borrador del pedido para cada proveedor.
+- **[Revisor de la reposición](segmentos/comercio/revisor.py)**: compara el borrador con las hojas de cálculo y señala errores de inventario, lote o costo, productos que faltan y productos perecederos pedidos en exceso.
+- **[Receta de reposición (skill) (en portugués)](segmentos/comercio/.claude/skills/reposicao/SKILL.md)**: guía a la IA paso a paso para que verifique los archivos, haga los cálculos, ejecute el revisor y entregue un resumen breve sin enviar nada.
+- **[Sustitución de datos personales por códigos](kit/pseudonimiza.py)**: sustituye por códigos los datos de las columnas que indiques y se detiene si encuentra un CPF, un CNPJ, un número de teléfono o un correo electrónico en otra columna. Los nombres sueltos en el texto pasan sin cambios.
+
+**Qué más incluye el kit**
+
+- **[Playbook del comercio](PLAYBOOK.es.md)**: te enseña a configurar la reposición desde una carpeta vacía y a verificar cada paso, en portugués, inglés y español.
+- **[Rutina de los lunes](segmentos/comercio/rotinas)**: prepara el borrador y ejecuta el revisor todos los lunes a las 7 de la mañana, una vez que activas la tarea programada en Linux.
+- **[Datos ficticios para hacer pruebas](segmentos/comercio/dados)**: incluyen 91 días de ventas y el inventario de 26 productos de una tienda ficticia, para que puedas probar el kit sin usar tus propios datos.
+- **[Ejemplo de borrador listo](segmentos/comercio/exemplos)**: muestra el resultado con los datos ficticios: 10 productos por debajo del mínimo y el texto del pedido para cada proveedor.
+- **[Pruebas automatizadas](tests/test_kit.py)**: verifican las fichas, los cálculos de reposición, el revisor y la sustitución de datos personales por códigos en 19 pruebas.
+
 ---
 
 ## Instalación técnica

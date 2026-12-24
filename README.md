@@ -43,6 +43,28 @@ Guia completo: **https://inematds.github.io/exb-negocios/guia/**
 
 **Onde baixar?** Não há instalador: é este repositório, https://github.com/inematds/exb-negocios.
 
+## O que vem no kit
+
+Este kit serve para você levar a IA ao trabalho do seu negócio: ver o que muda, o que fica com você e começar por um rascunho, com o Comércio como exemplo testado. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Sete fichas de negócio](VISAO.md)**: mostram de onde vem o dado, o que a IA prepara, quem aprova e o que é do profissional. Só o Comércio foi testado.
+- **[Tabela das 8 regras](kit/fichas.py)**: mostra quais regras da estrutura do INEMA ficam iguais e quais se adaptam quando o trabalho é de um negócio.
+- **[Pedido pronto para a sua IA](kit/__main__.py)**: pede que a IA faça até cinco perguntas, aponte a ficha mais parecida com o seu caso e sugira por onde começar.
+- **[Reposição de estoque](segmentos/comercio/reposicao.py)**: lê as planilhas de vendas e estoque, lista o que está abaixo do mínimo e escreve um rascunho de pedido por fornecedor.
+- **[Revisor da reposição](segmentos/comercio/revisor.py)**: confere o rascunho com as planilhas e aponta erro de estoque, lote ou custo, item que faltou e perecível pedido em excesso.
+- **[Receita da reposição (skill)](segmentos/comercio/.claude/skills/reposicao/SKILL.md)**: guia a IA passo a passo: confere os arquivos, faz as contas, chama o revisor e entrega um resumo curto, sem enviar nada.
+- **[Troca de dado pessoal por código](kit/pseudonimiza.py)**: troca por código as colunas que você indica e para se achar CPF, CNPJ, telefone ou e-mail em outra. Nome solto no texto passa.
+
+**O que vem junto**
+
+- **[Playbook do Comércio](PLAYBOOK.md)**: ensina a montar a reposição desde a pasta vazia, com a conferência de cada passo, em português, inglês e espanhol.
+- **[Rotina de segunda-feira](segmentos/comercio/rotinas)**: prepara o rascunho e passa o revisor toda segunda às 7h, depois que você ativa o agendamento no Linux.
+- **[Dados inventados para testar](segmentos/comercio/dados)**: trazem 91 dias de vendas e o estoque de 26 produtos de um mercadinho fictício, para você testar sem usar os seus.
+- **[Exemplo de rascunho pronto](segmentos/comercio/exemplos)**: mostra o resultado com os dados inventados: 10 produtos abaixo do mínimo e o texto do pedido de cada fornecedor.
+- **[Testes automáticos](tests/test_kit.py)**: conferem em 19 testes as fichas, as contas da reposição, o revisor e a troca de dado pessoal por código.
+
 ---
 
 ## Instalação técnica
