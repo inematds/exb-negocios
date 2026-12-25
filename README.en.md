@@ -43,6 +43,13 @@ Full guide at **https://inematds.github.io/exb-negocios/guia/en/**
 
 **Where can I download it?** Get it directly from the repository at https://github.com/inematds/exb-negocios. No installer is required.
 
+## How much it costs
+
+The guide and kit are free: R$0 beyond your subscription (verified on December 21, 2026). You need Claude Code or Codex, through your Claude or ChatGPT subscription; check the price on the official website. The kit doesn't use an API key or charge per use.
+
+- **🧠 AI:** Reads your prompt, asks questions, points to the closest summary, follows the recipe, and summarizes the draft. This uses your plan's limit.
+- **⚙️ Software, no AI:** The restocking math, the reviewer, swapping personal data for codes, and the Monday routine all run on your computer, without using AI.
+
 ## What’s in the kit
 
 This kit helps you use AI to run your business: see what changes, what you’re still responsible for, and how to start with a draft, using retail as the tested example. Here’s what you get:

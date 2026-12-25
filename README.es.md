@@ -43,6 +43,13 @@ Guía completa: **https://inematds.github.io/exb-negocios/guia/es/**
 
 **¿Dónde descargarlo?** No hay instalador. Todo está en este repositorio, https://github.com/inematds/exb-negocios.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos: R$ 0 además de la suscripción (verificado el 21/12/2026). Necesitas Claude Code o Codex, con la suscripción de Claude o ChatGPT; revisa el precio en el sitio oficial. El kit no usa clave de API ni cobra por uso.
+
+- **🧠 IA:** Lee tu instrucción, hace preguntas, señala la ficha más parecida, sigue la receta y resume el borrador. Esto consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** Los cálculos de la reposición, el revisor, el reemplazo de datos personales por códigos y la rutina de los lunes se ejecutan en la computadora, sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a usar la IA en el trabajo diario de tu negocio, ver qué cambia y qué queda en tus manos, y empezar con un borrador. El comercio es el ejemplo que se probó. Para eso, recibes lo siguiente:
